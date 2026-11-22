@@ -30,7 +30,9 @@ import {
   RiShieldCheckLine,
   RiMailLine,
   RiUserSmileLine,
+  RiTimeLine,
 } from "react-icons/ri";
+import { FaTooth } from "react-icons/fa";
 import { useRouter } from "next/navigation";
 import { observer } from "mobx-react-lite";
 import stores from "../../store/stores";
@@ -92,21 +94,21 @@ const Login = observer(() => {
   };
 
   const inputStyle = {
-    h: { base: "44px", md: "54px" },
+    h: { base: "40px", md: "48px" },
     bg: "#F8FAFC",
-    border: "1px solid",
-    borderColor: "#E3EAE9",
-    borderRadius: "14px",
+    border: "1.5px solid",
+    borderColor: "#E2EBE9",
+    borderRadius: "12px",
     color: "#183438",
-    fontSize: "sm",
+    fontSize: { base: "xs", md: "sm" },
     fontWeight: "600",
-    _hover: { borderColor: "#BCD5D1", bg: "white" },
+    _hover: { borderColor: "#A5C7C3", bg: "white" },
     _focus: {
-      borderColor: "#16877D",
+      borderColor: "#0D9488",
       bg: "white",
-      boxShadow: "0 0 0 3px rgba(22, 135, 125, 0.12)",
+      boxShadow: "0 0 0 3px rgba(13, 148, 136, 0.15)",
     },
-    _placeholder: { color: "#9AAEAD", fontWeight: "400" },
+    _placeholder: { color: "#94A3B8", fontWeight: "400" },
     sx: {
       "&:-webkit-autofill": {
         WebkitBoxShadow: "0 0 0 100px #F8FAFC inset !important",
@@ -117,45 +119,67 @@ const Login = observer(() => {
   };
 
   return (
-    <VStack spacing={0} align="stretch" w="100%">
-      <Box mb={{ base: 2, md: 7 }} textAlign={{ base: "center", md: "left" }}>
-        <Text
-          display={{ base: "none", md: "block" }}
-          color="#16877D"
-          fontSize="10px"
-          fontWeight="800"
-          letterSpacing="1.6px"
-          textTransform="uppercase"
-          mb={2}
+    <Flex
+      direction="column"
+      justify={{ base: "space-between", md: "flex-start" }}
+      h={{ base: "100%", md: "auto" }}
+      w="100%"
+      py={{ base: 1, md: 0 }}
+    >
+      {/* Header Info */}
+      <Box textAlign={{ base: "center", md: "left" }} mb={{ base: 1, md: 5 }}>
+        <HStack
+          spacing={1.5}
+          px={2.5}
+          py={0.8}
+          rounded="full"
+          bg="teal.50"
+          border="1px solid"
+          borderColor="teal.100"
+          w="fit-content"
+          mx={{ base: "auto", md: "0" }}
+          mb={1.5}
         >
-          YOUR PRACTICE PORTAL
-        </Text>
+          <Icon as={FaTooth} color="teal.600" boxSize={2.5} />
+          <Text
+            color="teal.700"
+            fontSize="9.5px"
+            fontWeight="800"
+            letterSpacing="0.8px"
+            textTransform="uppercase"
+          >
+            Practice Portal
+          </Text>
+        </HStack>
         <Heading
-          color="#17363A"
-          fontSize={{ base: "24px", md: "34px" }}
+          color="#13383B"
+          fontSize={{ base: "21px", sm: "23px", md: "30px" }}
           fontWeight="800"
-          letterSpacing="-1.1px"
-          lineHeight="1.1"
+          letterSpacing="-0.6px"
+          lineHeight="1.15"
         >
           Good to see you.
         </Heading>
         <Text
-          color="#718483"
-          fontSize={{ base: "xs", md: "sm" }}
-          mt={{ base: 1, md: 2 }}
+          color="#667C7B"
+          fontSize={{ base: "11.5px", md: "13px" }}
+          fontWeight="500"
+          mt={0.5}
         >
-          Sign in to pick up right where you left off.
+          Sign in to manage appointments, patients, and clinic operations.
         </Text>
       </Box>
 
+      {/* Main Form */}
       <form onSubmit={handleSubmit} style={{ width: "100%" }}>
-        <VStack spacing={{ base: 2, md: 5 }} align="stretch">
+        <VStack spacing={{ base: 2, sm: 2.5, md: 3.5 }} align="stretch">
+          {/* Segmented Tab Switch */}
           <Box
-            p="5px"
-            bg="#F2F6F5"
+            p="3.5px"
+            bg="#EDF4F3"
             border="1px solid"
-            borderColor="#E7EFED"
-            rounded="16px"
+            borderColor="#E0EBE9"
+            rounded="12px"
           >
             <HStack spacing={1}>
               {[
@@ -177,19 +201,25 @@ const Login = observer(() => {
                     key={value}
                     type="button"
                     flex={1}
-                    h={{ base: "38px", md: "42px" }}
+                    h={{ base: "34px", md: "38px" }}
                     px={2}
-                    rounded="12px"
+                    rounded="9px"
                     bg={active ? "white" : "transparent"}
-                    color={active ? "#1A4E4C" : "#7C9290"}
-                    fontSize={{ base: "xs", sm: "sm" }}
+                    color={active ? "teal.800" : "#68807F"}
+                    fontSize="xs"
                     fontWeight={active ? "700" : "600"}
                     boxShadow={
-                      active ? "0 2px 8px rgba(26, 78, 76, 0.09)" : "none"
+                      active ? "0 2px 6px rgba(13, 148, 136, 0.12)" : "none"
                     }
-                    leftIcon={<Icon as={icon} boxSize={4} />}
+                    leftIcon={
+                      <Icon
+                        as={icon}
+                        boxSize={3.5}
+                        color={active ? "teal.600" : "inherit"}
+                      />
+                    }
                     _hover={{
-                      bg: active ? "white" : "rgba(255,255,255,0.65)",
+                      bg: active ? "white" : "rgba(255,255,255,0.7)",
                     }}
                     onClick={() => handleLoginType(value)}
                   >
@@ -200,25 +230,26 @@ const Login = observer(() => {
             </HStack>
           </Box>
 
+          {/* Username / Code */}
           <FormControl isRequired>
             <FormLabel
               color="#345354"
-              fontSize="xs"
+              fontSize="11.5px"
               fontWeight="700"
-              mb={2}
+              mb={1}
             >
               {isEmail ? "Email address" : "User code"}
             </FormLabel>
             <InputGroup>
               <InputLeftElement
-                h={{ base: "44px", md: "54px" }}
-                w="48px"
+                h={{ base: "40px", md: "48px" }}
+                w="40px"
                 pointerEvents="none"
               >
                 <Icon
                   as={isEmail ? RiMailLine : RiUserSmileLine}
-                  boxSize={4}
-                  color="#16877D"
+                  boxSize={3.5}
+                  color="#0D9488"
                 />
               </InputLeftElement>
               <Input
@@ -231,40 +262,29 @@ const Login = observer(() => {
                 }
                 value={formData.username}
                 onChange={handleInputChange}
-                pl="48px"
+                pl="40px"
                 required
               />
             </InputGroup>
           </FormControl>
 
+          {/* Password */}
           <FormControl isRequired>
-            <Flex justify="space-between" align="center" mb={2}>
-              <FormLabel
-                color="#345354"
-                fontSize="xs"
-                fontWeight="700"
-                mb={0}
-              >
-                Password
-              </FormLabel>
-              <Link href="/forgot-password">
-                <Text
-                  color="#16877D"
-                  fontSize="xs"
-                  fontWeight="700"
-                  _hover={{ color: "#106E66", textDecoration: "underline" }}
-                >
-                  Forgot password?
-                </Text>
-              </Link>
-            </Flex>
+            <FormLabel
+              color="#345354"
+              fontSize="11.5px"
+              fontWeight="700"
+              mb={1}
+            >
+              Password
+            </FormLabel>
             <InputGroup>
               <InputLeftElement
-                h={{ base: "44px", md: "54px" }}
-                w="48px"
+                h={{ base: "40px", md: "48px" }}
+                w="40px"
                 pointerEvents="none"
               >
-                <Icon as={RiLockPasswordLine} boxSize={4} color="#16877D" />
+                <Icon as={RiLockPasswordLine} boxSize={3.5} color="#0D9488" />
               </InputLeftElement>
               <Input
                 {...inputStyle}
@@ -274,92 +294,149 @@ const Login = observer(() => {
                 placeholder="Enter your password"
                 value={formData.password}
                 onChange={handleInputChange}
-                pl="48px"
-                pr="52px"
+                pl="40px"
+                pr="44px"
                 required
               />
-              <InputRightElement h={{ base: "44px", md: "54px" }} w="48px">
+              <InputRightElement h={{ base: "40px", md: "48px" }} w="42px">
                 <IconButton
                   type="button"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   icon={
                     <Icon
                       as={showPassword ? RiEyeOffLine : RiEyeLine}
-                      boxSize={4}
+                      boxSize={3.5}
                     />
                   }
-                  size="sm"
+                  size="xs"
                   variant="ghost"
                   color="#7C9290"
-                  rounded="lg"
-                  _hover={{ color: "#16877D", bg: "#EAF5F2" }}
+                  rounded="md"
+                  _hover={{ color: "#0D9488", bg: "#EAF5F2" }}
                   onClick={() => setShowPassword((previous) => !previous)}
                 />
               </InputRightElement>
             </InputGroup>
           </FormControl>
 
-          <Checkbox
-            colorScheme="teal"
-            size="sm"
-            alignSelf="flex-start"
-            iconColor="white"
-          >
-            <Text color="#718483" fontSize="xs" fontWeight="500">
-              Keep me signed in
-            </Text>
-          </Checkbox>
+          {/* Remember me & Forgot Password on a single unified row */}
+          <Flex justify="space-between" align="center" pt={0.5}>
+            <Checkbox
+              colorScheme="teal"
+              size="sm"
+              iconColor="white"
+            >
+              <Text color="#718483" fontSize="11px" fontWeight="500">
+                Remember me
+              </Text>
+            </Checkbox>
+            <Link href="/forgot-password">
+              <Text
+                color="#0D9488"
+                fontSize="11px"
+                fontWeight="700"
+                _hover={{ color: "#0F766E", textDecoration: "underline" }}
+              >
+                Forgot password?
+              </Text>
+            </Link>
+          </Flex>
 
+          {/* Submit Button */}
           <Button
             type="submit"
-            h={{ base: "46px", md: "54px" }}
-            mt={1}
-            rounded="14px"
-            bg="#167F76"
+            h={{ base: "42px", md: "48px" }}
+            mt={0.5}
+            rounded="12px"
+            bgGradient="linear(to-r, #0D9488, #14B8A6)"
             color="white"
-            fontSize="sm"
+            fontSize={{ base: "xs", md: "sm" }}
             fontWeight="800"
-            letterSpacing="0.15px"
-            boxShadow="0 9px 22px rgba(22, 127, 118, 0.2)"
+            letterSpacing="0.2px"
+            boxShadow="0 6px 18px rgba(13, 148, 136, 0.25)"
             isDisabled={!formData.username || !formData.password || isLoading}
             rightIcon={
-              !isLoading ? <Icon as={RiArrowRightLine} boxSize={4} /> : undefined
+              !isLoading ? <Icon as={RiArrowRightLine} boxSize={3.5} /> : undefined
             }
             _hover={{
-              bg: "#126D66",
+              bgGradient: "linear(to-r, #0F766E, #0D9488)",
               transform: "translateY(-1px)",
-              boxShadow: "0 12px 26px rgba(22, 127, 118, 0.26)",
+              boxShadow: "0 10px 22px rgba(13, 148, 136, 0.32)",
             }}
             _active={{ transform: "translateY(0)" }}
+            _disabled={{
+              opacity: 0.6,
+              cursor: "not-allowed",
+              boxShadow: "none",
+              _hover: { transform: "none", boxShadow: "none" },
+            }}
             transition="all 180ms ease"
           >
-            {isLoading ? <Spinner size="sm" color="white" /> : "Sign in to portal"}
+            {isLoading ? <Spinner size="xs" color="white" /> : "Sign in to portal"}
           </Button>
         </VStack>
       </form>
 
-      <HStack
-        justify="center"
-        display={{ base: "none", md: "flex" }}
-        spacing={5}
-        mt={7}
-        color="#758A89"
-      >
-        <HStack spacing={1.5}>
-          <Icon as={RiShieldCheckLine} color="#16877D" boxSize={3.5} />
-          <Text fontSize="10px" fontWeight="600">
-            Secure access
+      {/* Footer Group (Security Badges + Support Box) */}
+      <VStack spacing={1.5} align="stretch" mt={{ base: 2, md: 4 }}>
+        {/* Security & Sync Badges */}
+        <Flex
+          justify="center"
+          align="center"
+          wrap="wrap"
+          gap={2.5}
+          pt={1.5}
+          pb={0.5}
+          borderTop="1px solid"
+          borderColor="#EDF3F1"
+        >
+          <HStack spacing={1}>
+            <Icon as={RiShieldCheckLine} color="#0D9488" boxSize={3} />
+            <Text fontSize="10.5px" fontWeight="700" color="#64748B">
+              256-Bit Encrypted
+            </Text>
+          </HStack>
+          <Box w="3px" h="3px" rounded="full" bg="#CBD5E1" />
+          <HStack spacing={1}>
+            <Icon as={RiHeartPulseLine} color="#0D9488" boxSize={3} />
+            <Text fontSize="10.5px" fontWeight="700" color="#64748B">
+              HIPAA Compliant
+            </Text>
+          </HStack>
+          <Box w="3px" h="3px" rounded="full" bg="#CBD5E1" />
+          <HStack spacing={1}>
+            <Icon as={RiTimeLine} color="#0D9488" boxSize={3} />
+            <Text fontSize="10.5px" fontWeight="700" color="#64748B">
+              Live Sync
+            </Text>
+          </HStack>
+        </Flex>
+
+        {/* Support Box */}
+        <Box
+          py={1.5}
+          px={3}
+          rounded="10px"
+          bg="#F2F8F7"
+          border="1px solid"
+          borderColor="#DFEFEA"
+          textAlign="center"
+        >
+          <Text fontSize="10.5px" color="#556E6D" fontWeight="500">
+            Need help signing in?{" "}
+            <Text
+              as="span"
+              color="#0D9488"
+              fontWeight="700"
+              cursor="pointer"
+              _hover={{ textDecoration: "underline" }}
+            >
+              Contact Clinic Support
+            </Text>
           </Text>
-        </HStack>
-        <Box w="3px" h="3px" rounded="full" bg="#C6D3D1" />
-        <HStack spacing={1.5}>
-          <Icon as={RiHeartPulseLine} color="#16877D" boxSize={3.5} />
-          <Text fontSize="10px" fontWeight="600">
-            Patient-first care
-          </Text>
-        </HStack>
-      </HStack>
-    </VStack>
+        </Box>
+      </VStack>
+    </Flex>
   );
 });
 

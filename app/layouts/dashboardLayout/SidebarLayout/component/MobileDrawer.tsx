@@ -202,12 +202,12 @@ const ITEM_BADGE_STYLES: Record<string, BadgeStyleConfig> = {
   },
 };
 
-const renderDrawerIcon = (icon: any, boxSize: string = '19px') => {
+const renderDrawerIcon = (icon: any, boxSize: string = '16px') => {
   if (!icon) return <Icon as={FaCircle as any} boxSize={boxSize} />;
   if (React.isValidElement(icon)) {
     return React.cloneElement(icon as React.ReactElement<any>, {
       style: { width: boxSize, height: boxSize },
-      size: parseInt(boxSize, 10) || 19,
+      size: parseInt(boxSize, 10) || 16,
       color: 'currentColor',
     });
   }
@@ -336,46 +336,44 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
           display="flex"
           flexDirection="column"
         >
-          {/* Executive Dental Header */}
+          {/* Compact Executive Dental Header */}
           <Box
-            bgGradient={`linear(135deg, #091E42 0%, ${currentDarkPrimary} 45%, ${currentPrimary} 100%)`}
+            bgGradient={`linear(135deg, #091E42 0%, ${currentDarkPrimary} 50%, ${currentPrimary} 100%)`}
             px={3.5}
-            pt={3}
-            pb={2.5}
+            py={2.5}
             position="relative"
             overflow="hidden"
-            boxShadow={`0 4px 20px ${currentDarkPrimary}33`}
+            boxShadow={`0 2px 12px ${currentDarkPrimary}29`}
           >
             {/* Ambient Background Glow Circles */}
             <Box
               position="absolute"
               top="-25px"
               right="-25px"
-              w="110px"
-              h="110px"
+              w="90px"
+              h="90px"
               bg="whiteAlpha.100"
               borderRadius="full"
-              filter="blur(22px)"
+              filter="blur(18px)"
               pointerEvents="none"
             />
             <Box
               position="absolute"
               bottom="-20px"
               left="10px"
-              w="90px"
-              h="90px"
+              w="70px"
+              h="70px"
               bg="cyan.400"
               opacity={0.16}
               borderRadius="full"
-              filter="blur(20px)"
+              filter="blur(16px)"
               pointerEvents="none"
             />
 
-            {/* Top Brand Identity Bar */}
+            {/* Brand & Navigation Bar - Single Sleek Row */}
             <Flex align="center" justify="space-between" position="relative" zIndex={1}>
-              <Flex
-                align="center"
-                gap={3}
+              <HStack
+                spacing={2.5}
                 cursor="pointer"
                 flex={1}
                 minW={0}
@@ -385,82 +383,59 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                 }}
               >
                 <Box
-                  p="2px"
-                  borderRadius="15px"
+                  p="1.5px"
+                  borderRadius="10px"
                   bg="whiteAlpha.350"
-                  boxShadow="0 4px 14px rgba(0,0,0,0.2)"
+                  boxShadow="0 2px 8px rgba(0,0,0,0.18)"
                   backdropFilter="blur(8px)"
                 >
                   <Avatar
-                    size="sm"
-                    boxSize="34px"
+                    size="xs"
+                    boxSize="26px"
                     src={
                       user?.companyDetails?.logo?.url || '/images/whiteLogo.png'
                     }
                     name={companyName}
-                    borderRadius="10px"
+                    borderRadius="8px"
                     bg="white"
                     color="teal.800"
-                    boxShadow="inset 0 0 0 1px rgba(0,0,0,0.06)"
                   />
                 </Box>
 
-                <Box flex={1} minW={0}>
-                  <Text
-                    fontWeight="800"
-                    fontSize="15px"
-                    color="white"
-                    noOfLines={1}
-                    letterSpacing="-0.3px"
-                  >
-                    {companyName}
-                  </Text>
-                  <HStack spacing={1.5} mt={0.5}>
-                    <Box
-                      w="7px"
-                      h="7px"
-                      borderRadius="full"
-                      bg="#22C55E"
-                      boxShadow="0 0 8px #22C55E"
-                    />
-                    <Text
-                      fontSize="11.5px"
-                      color="whiteAlpha.900"
-                      fontWeight="600"
-                      noOfLines={1}
-                    >
-                      {user?.name || 'Practitioner'}
-                    </Text>
-                    {user?.userType && (
-                      <Badge
-                        bg="whiteAlpha.250"
-                        color="white"
-                        fontSize="9px"
-                        fontWeight="750"
-                        borderRadius="full"
-                        px={1.8}
-                        py={0.2}
-                        textTransform="uppercase"
-                        letterSpacing="0.4px"
-                        backdropFilter="blur(4px)"
-                      >
-                        {user.userType}
-                      </Badge>
-                    )}
-                  </HStack>
-                </Box>
-              </Flex>
+                <Text
+                  fontWeight="800"
+                  fontSize="14px"
+                  color="white"
+                  noOfLines={1}
+                  letterSpacing="-0.2px"
+                >
+                  {companyName}
+                </Text>
+
+                <Badge
+                  bg="whiteAlpha.200"
+                  color="whiteAlpha.900"
+                  fontSize="9.5px"
+                  fontWeight="700"
+                  borderRadius="full"
+                  px={2}
+                  py={0.3}
+                  backdropFilter="blur(4px)"
+                >
+                  {filteredItems.length} {filteredItems.length === 1 ? 'Module' : 'Modules'}
+                </Badge>
+              </HStack>
 
               <IconButton
                 aria-label="Close navigation"
-                icon={<FiX size={15} strokeWidth={2.6} />}
+                icon={<FiX size={15} strokeWidth={2.4} />}
                 size="xs"
-                w="28px"
-                h="28px"
-                minW="28px"
+                w="26px"
+                h="26px"
+                minW="26px"
                 color="white"
                 bg="whiteAlpha.200"
-                _hover={{ bg: 'whiteAlpha.350', transform: 'scale(1.08)' }}
+                _hover={{ bg: 'whiteAlpha.350', transform: 'scale(1.06)' }}
                 _active={{ bg: 'whiteAlpha.450', transform: 'scale(0.94)' }}
                 borderRadius="full"
                 onClick={onClose}
@@ -468,62 +443,25 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                 ml={2}
               />
             </Flex>
-
-            {/* Navigation Header Sub-bar */}
-            <Flex
-              align="center"
-              justify="space-between"
-              mt={2}
-              pt={1.5}
-              borderTop="1px solid"
-              borderColor="whiteAlpha.200"
-              position="relative"
-              zIndex={1}
-            >
-              <HStack spacing={1.5}>
-                <Icon as={FiLayers} color="cyan.200" boxSize="12px" />
-                <Text
-                  fontSize="10px"
-                  fontWeight="800"
-                  color="whiteAlpha.900"
-                  letterSpacing="0.9px"
-                  textTransform="uppercase"
-                >
-                  Navigation Hub
-                </Text>
-              </HStack>
-
-              <Badge
-                bg="whiteAlpha.200"
-                color="white"
-                fontSize="10px"
-                fontWeight="700"
-                borderRadius="full"
-                px={2}
-                py={0.3}
-                backdropFilter="blur(4px)"
-              >
-                {filteredItems.length} {filteredItems.length === 1 ? 'Module' : 'Modules'}
-              </Badge>
-            </Flex>
           </Box>
 
           {/* Quick Search Filter */}
-          <Box px={3.5} pt={3} pb={1} bg={drawerBg}>
+          <Box px={3} py={1.5} bg={drawerBg}>
             <InputGroup size="sm">
-              <InputLeftElement pointerEvents="none">
-                <FiSearch color="#94A3B8" size={14} />
+              <InputLeftElement pointerEvents="none" h="32px">
+                <FiSearch color="#94A3B8" size={13} />
               </InputLeftElement>
               <Input
+                h="32px"
                 placeholder="Find a module or sub-item..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 bg={searchBg}
                 borderColor={searchBorder}
-                borderRadius="12px"
-                fontSize="12.5px"
+                borderRadius="10px"
+                fontSize="12px"
                 fontWeight="500"
-                boxShadow="0 1px 3px rgba(0,0,0,0.03)"
+                boxShadow="0 1px 2px rgba(0,0,0,0.03)"
                 _focus={{
                   borderColor: 'teal.400',
                   boxShadow: '0 0 0 1px var(--chakra-colors-teal-400)',
@@ -531,10 +469,10 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                 _placeholder={{ color: 'gray.400' }}
               />
               {searchQuery && (
-                <InputRightElement>
+                <InputRightElement h="32px">
                   <IconButton
                     aria-label="Clear search"
-                    icon={<FiX size={12} />}
+                    icon={<FiX size={11} />}
                     size="xs"
                     variant="ghost"
                     onClick={() => setSearchQuery('')}
@@ -578,23 +516,22 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                     <AccordionItem
                       key={item.id}
                       border="none"
-                      mb={2.5}
-                      borderRadius="16px"
+                      mb={1.5}
+                      borderRadius="12px"
                       bg={itemIsActive && !hasChildren ? activeBg : cardBg}
                       boxShadow={
                         itemIsActive
-                          ? '0 4px 14px rgba(13, 148, 136, 0.14)'
-                          : '0 1px 4px rgba(0, 0, 0, 0.04)'
+                          ? '0 3px 10px rgba(13, 148, 136, 0.12)'
+                          : '0 1px 3px rgba(0, 0, 0, 0.03)'
                       }
                       borderWidth="1px"
                       borderColor={itemIsActive ? activeBorder : cardBorder}
                       overflow="hidden"
                       position="relative"
-                      transition="all 0.2s cubic-bezier(0.4, 0, 0.2, 1)"
+                      transition="all 0.15s ease"
                       _hover={{
                         borderColor: itemIsActive ? activeBorder : cardBorderHover,
-                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.07)',
-                        transform: 'translateY(-1px)',
+                        boxShadow: '0 3px 8px rgba(0, 0, 0, 0.06)',
                       }}
                     >
                       {() => (
@@ -606,15 +543,15 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                               left={0}
                               top={0}
                               bottom={0}
-                              w="3.5px"
+                              w="3px"
                               bgGradient="linear(to-b, var(--chakra-colors-custom-dark-primary, #0EA5E9), var(--chakra-colors-custom-light-primary, #0D9488))"
                               zIndex={2}
                             />
                           )}
 
                           <AccordionButton
-                            px={3}
-                            py={2.5}
+                            px={2.5}
+                            py={2}
                             bg="transparent"
                             _hover={{ bg: 'transparent' }}
                             _focus={{ boxShadow: 'none' }}
@@ -632,30 +569,30 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                               justify="space-between"
                               width="100%"
                             >
-                              <Flex align="center" gap={3} flex={1} minW={0}>
+                              <Flex align="center" gap={2.5} flex={1} minW={0}>
                                 {/* Refined Pastel Squircle Icon */}
                                 <Flex
                                   align="center"
                                   justify="center"
-                                  w="40px"
-                                  h="40px"
-                                  minW="40px"
-                                  borderRadius="12px"
+                                  w="34px"
+                                  h="34px"
+                                  minW="34px"
+                                  borderRadius="10px"
                                   bg={badgeStyle.bg}
                                   bgGradient={badgeStyle.gradient}
                                   color={badgeStyle.color}
-                                  boxShadow={`0 3px 10px ${badgeStyle.shadow}`}
-                                  transition="transform 0.2s"
+                                  boxShadow={`0 2px 8px ${badgeStyle.shadow}`}
+                                  transition="transform 0.15s"
                                   _hover={{ transform: 'scale(1.05)' }}
                                 >
-                                  {renderDrawerIcon(item.icon, '19px')}
+                                  {renderDrawerIcon(item.icon, '16px')}
                                 </Flex>
 
                                 {/* Title & Subtitle */}
                                 <Box textAlign="left" flex={1} minW={0}>
                                   <Text
-                                    fontSize="13.5px"
-                                    fontWeight={itemIsActive ? 750 : 650}
+                                    fontSize="13px"
+                                    fontWeight={itemIsActive ? 750 : 600}
                                     color={
                                       itemIsActive
                                         ? useColorModeValue('teal.700', 'teal.300')
@@ -668,13 +605,13 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                                   </Text>
 
                                   {hasChildren ? (
-                                    <HStack spacing={1} mt={0.5}>
+                                    <HStack spacing={1} mt={0.2}>
                                       <Badge
-                                        fontSize="9.5px"
+                                        fontSize="9px"
                                         fontWeight="700"
                                         borderRadius="md"
                                         px={1.5}
-                                        py={0.2}
+                                        py={0.1}
                                         bg={
                                           itemIsActive
                                             ? useColorModeValue('teal.100', 'teal.900')
@@ -691,10 +628,10 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                                     </HStack>
                                   ) : (
                                     <Text
-                                      fontSize="10.5px"
+                                      fontSize="10px"
                                       color={subtextColor}
                                       noOfLines={1}
-                                      mt={0.5}
+                                      mt={0.2}
                                     >
                                       {badgeStyle.sublabel}
                                     </Text>
@@ -706,20 +643,20 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                               <Flex align="center" pl={2}>
                                 {hasChildren ? (
                                   <Flex
-                                    w="26px"
-                                    h="26px"
+                                    w="22px"
+                                    h="22px"
                                     align="center"
                                     justify="center"
                                     borderRadius="full"
                                     bg={useColorModeValue('gray.100', 'gray.700')}
                                     color={subtextColor}
                                   >
-                                    <AccordionIcon fontSize="14px" />
+                                    <AccordionIcon fontSize="12px" />
                                   </Flex>
                                 ) : (
                                   <Flex
-                                    w="26px"
-                                    h="26px"
+                                    w="22px"
+                                    h="22px"
                                     align="center"
                                     justify="center"
                                     borderRadius="full"
@@ -737,7 +674,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                                   >
                                     <Icon
                                       as={FiChevronRight}
-                                      boxSize="13px"
+                                      boxSize="11px"
                                       strokeWidth={2.5}
                                     />
                                   </Flex>
@@ -749,9 +686,9 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                           {/* Sleek Sub-Menu Tree */}
                           {hasChildren && (
                             <AccordionPanel
-                              px={2.5}
+                              px={2}
                               pt={1}
-                              pb={2.5}
+                              pb={2}
                               bg={useColorModeValue('gray.50', '#162032')}
                               borderTop="1px dashed"
                               borderColor={useColorModeValue('gray.200', 'gray.700')}
@@ -759,13 +696,13 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                               <VStack
                                 align="stretch"
                                 spacing={1}
-                                pl={2.5}
+                                pl={2}
                                 borderLeft="2px solid"
                                 borderColor={useColorModeValue(
                                   'teal.200',
                                   'teal.700'
                                 )}
-                                my={1}
+                                my={0.5}
                               >
                                 {item.children?.map((child: SidebarItem) => {
                                   const childActive = child.id === activeItemId;
@@ -774,9 +711,9 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                                       key={child.id}
                                       align="center"
                                       justify="space-between"
-                                      px={3}
-                                      py={2}
-                                      borderRadius="10px"
+                                      px={2.5}
+                                      py={1.5}
+                                      borderRadius="8px"
                                       cursor="pointer"
                                       bg={
                                         childActive
@@ -795,34 +732,34 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
                                           ? useColorModeValue('teal.100', 'rgba(20, 184, 166, 0.22)')
                                           : useColorModeValue('white', 'gray.750'),
                                         color: useColorModeValue('teal.700', 'teal.300'),
-                                        transform: 'translateX(3px)',
+                                        transform: 'translateX(2px)',
                                       }}
                                       onClick={(e) => {
                                         e.stopPropagation();
                                         onLeafClick(child);
                                       }}
                                     >
-                                      <Flex align="center" gap={2.5}>
+                                      <Flex align="center" gap={2}>
                                         <Icon
                                           as={
                                             childActive
                                               ? (FiCheckCircle as any)
                                               : (FaCircle as any)
                                           }
-                                          boxSize={childActive ? '11px' : '6px'}
+                                          boxSize={childActive ? '10px' : '5px'}
                                           color={
                                             childActive
                                               ? 'teal.500'
                                               : 'gray.400'
                                           }
                                         />
-                                        <Text fontSize="12.5px">
+                                        <Text fontSize="12px">
                                           {t(`sidebar.${child.name}`, child.name)}
                                         </Text>
                                       </Flex>
                                       <Icon
                                         as={FiChevronRight}
-                                        boxSize="13px"
+                                        boxSize="11px"
                                         color={
                                           childActive ? 'teal.500' : 'gray.400'
                                         }
@@ -842,100 +779,86 @@ const MobileDrawer: React.FC<MobileDrawerProps> = observer(
             )}
           </DrawerBody>
 
-          {/* Elevated Executive Footer with Safe-Area Inset */}
+          {/* Compact Executive Footer with Safe-Area Inset */}
           <DrawerFooter
-            px={4}
-            pt={3}
-            pb="calc(18px + env(safe-area-inset-bottom, 12px))"
+            px={3.5}
+            py={2}
+            pb="calc(8px + env(safe-area-inset-bottom, 6px))"
             bg={cardBg}
             borderTop="1px solid"
             borderColor={cardBorder}
             display="flex"
-            flexDirection="column"
-            gap={2.5}
-            boxShadow="0 -4px 16px rgba(0, 0, 0, 0.04)"
+            alignItems="center"
+            justifyContent="space-between"
+            boxShadow="0 -3px 12px rgba(0, 0, 0, 0.03)"
           >
             {/* User Profile Row */}
-            <Flex align="center" justify="space-between" width="100%">
-              <Flex align="center" gap={2.5} flex={1} minW={0}>
-                <Box position="relative">
-                  <Avatar
-                    size="sm"
-                    src={user?.pic?.url || undefined}
-                    name={user?.name || 'Doctor'}
-                    border="2px solid"
-                    borderColor="teal.400"
-                    boxShadow="sm"
-                  />
-                  <Box
-                    position="absolute"
-                    bottom="-1px"
-                    right="-1px"
-                    w="9px"
-                    h="9px"
-                    borderRadius="full"
-                    bg="#22C55E"
-                    border="1.5px solid white"
-                  />
-                </Box>
+            <Flex align="center" gap={2.5} flex={1} minW={0}>
+              <Box position="relative">
+                <Avatar
+                  size="xs"
+                  boxSize="30px"
+                  src={user?.pic?.url || undefined}
+                  name={user?.name || 'Doctor'}
+                  border="1.5px solid"
+                  borderColor="teal.400"
+                />
+                <Box
+                  position="absolute"
+                  bottom="-1px"
+                  right="-1px"
+                  w="8px"
+                  h="8px"
+                  borderRadius="full"
+                  bg="#22C55E"
+                  border="1px solid white"
+                />
+              </Box>
 
-                <Box textAlign="left" flex={1} minW={0}>
-                  <Text
-                    fontSize="13px"
-                    fontWeight="750"
-                    color={textColor}
-                    noOfLines={1}
-                    letterSpacing="-0.15px"
-                  >
-                    {user?.name || 'Clinic Doctor'}
-                  </Text>
-                  <Text
-                    fontSize="10.5px"
-                    color={subtextColor}
-                    noOfLines={1}
-                  >
-                    {user?.email || (user?.userType ? `${user.userType} • Active` : 'Online')}
-                  </Text>
-                </Box>
-              </Flex>
-
-              {/* Logout Action Pill */}
-              <Button
-                size="xs"
-                leftIcon={<FiLogOut size={13} />}
-                colorScheme="red"
-                variant="subtle"
-                borderRadius="full"
-                px={3}
-                py={1.5}
-                fontWeight="700"
-                fontSize="11px"
-                boxShadow="xs"
-                _hover={{
-                  bg: 'red.100',
-                  transform: 'scale(1.04)',
-                }}
-                _active={{ transform: 'scale(0.96)' }}
-                onClick={() => {
-                  onClose();
-                  doLogout();
-                  router.push('/login');
-                }}
-              >
-                Logout
-              </Button>
+              <Box textAlign="left" flex={1} minW={0}>
+                <Text
+                  fontSize="12.5px"
+                  fontWeight="700"
+                  color={textColor}
+                  noOfLines={1}
+                  letterSpacing="-0.15px"
+                >
+                  {user?.name || 'Clinic Doctor'}
+                </Text>
+                <Text
+                  fontSize="10.5px"
+                  color={subtextColor}
+                  noOfLines={1}
+                >
+                  {user?.email || (user?.userType ? `${user.userType} • Active` : 'Online')}
+                </Text>
+              </Box>
             </Flex>
 
-            {/* Secure Platform Tag */}
-            <Text
-              fontSize="9.5px"
-              color={subtextColor}
-              textAlign="center"
-              letterSpacing="0.4px"
-              fontWeight="500"
+            {/* Logout Action Pill */}
+            <Button
+              size="xs"
+              h="28px"
+              leftIcon={<FiLogOut size={12} />}
+              colorScheme="red"
+              variant="subtle"
+              borderRadius="full"
+              px={3}
+              fontWeight="700"
+              fontSize="11px"
+              _hover={{
+                bg: 'red.100',
+                transform: 'scale(1.03)',
+              }}
+              _active={{ transform: 'scale(0.97)' }}
+              onClick={() => {
+                onClose();
+                doLogout();
+                router.push('/login');
+              }}
             >
-              Dental Portal • v2.4 • Secure Cloud Sync ⚡
-            </Text>
+              Logout
+            </Button>
           </DrawerFooter>
         </DrawerContent>
       </Drawer>

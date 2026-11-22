@@ -37,7 +37,7 @@ import {
   FaLock,
 } from "react-icons/fa";
 import stores from "../../../../../../store/stores";
-import { authentication, main } from "../../../../../../config/utils/routes";
+import { authentication, main, dashboard } from "../../../../../../config/utils/routes";
 import { useRouter, usePathname } from "next/navigation";
 import { WEBSITE_TITLE } from "../../../../../../config/utils/variables";
 import ChangePasswordModal from "./component/ChangePasswordModal";
@@ -171,7 +171,7 @@ const HeaderProfile = observer(() => {
               Account options
             </Text>
             <VStack align="stretch" spacing={2}>
-              {pathname !== main.home && (
+              {pathname !== dashboard.home && (
                 <Button
                   justifyContent="flex-start"
                   leftIcon={<Icon as={FaHome} color="teal.500" />}
@@ -182,7 +182,7 @@ const HeaderProfile = observer(() => {
                   color={useColorModeValue("gray.700", "gray.100")}
                   onClick={() => {
                     onProfileClose();
-                    router.push(main.home);
+                    router.push(dashboard.home);
                   }}
                   _hover={{ bg: useColorModeValue("teal.50", "whiteAlpha.200") }}
                 >
@@ -301,10 +301,10 @@ const HeaderProfile = observer(() => {
               <Divider borderColor={useColorModeValue("gray.100", "whiteAlpha.200")} />
 
               <Box width="100%" px={1}>
-                {user && pathname !== main.home && (
+                {user && pathname !== dashboard.home && (
                   <MenuItem
                     icon={<FaHome />}
-                    onClick={() => router.push(main.home)}
+                    onClick={() => router.push(dashboard.home)}
                     borderRadius="lg"
                     py={2.5}
                     _hover={{ bg: useColorModeValue("brand.50", "whiteAlpha.100"), color: "brand.500" }}

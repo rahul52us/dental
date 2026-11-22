@@ -68,7 +68,7 @@ class LayoutStore {
   };
 
   setOpenMobileSideDrawer = (status?: boolean) => {
-    this.openMobileSideDrawer = status;
+    this.openMobileSideDrawer = status !== undefined ? Boolean(status) : !this.openMobileSideDrawer;
   };
 
   headerSettingDrawerFun = (status: boolean) => {

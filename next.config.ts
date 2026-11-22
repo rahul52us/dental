@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
 
   // Required for Capacitor Android static export
   output: "export",
+  trailingSlash: true,
 
   images: {
     unoptimized: true,

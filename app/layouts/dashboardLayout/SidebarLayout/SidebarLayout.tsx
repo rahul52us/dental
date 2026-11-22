@@ -676,7 +676,7 @@ const SidebarLayout: React.FC<SidebarProps> = observer(
       if (!isMobile) {
         setOpenMobileSideDrawer(false);
       }
-    }, [isMobile, setOpenMobileSideDrawer]);
+    }, [isMobile]);
 
     const allowedFooterItems = sidebarFooterData.filter(
       (item) => !item.role || (user?.userType && item.role.includes(user.userType))

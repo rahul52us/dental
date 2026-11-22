@@ -30,40 +30,42 @@ const FormModel = observer(({
   const headerBg = useColorModeValue(themeConfig.colors.custom.light.primary, "darkBrand.200");
   const borderColor = useColorModeValue("gray.200", "gray.700");
   const isMobile = useBreakpointValue({ base: true, md: false }) ?? false;
-  const isMobileFullScreen = (mobileFullScreen || isMobile) && isMobile;
+
+  // Modals that are explicitly centered, small/medium size, or not requested as mobileFullScreen should remain compact dialogs
+  const isCompactModal = Boolean(isCentered || size === "xs" || size === "sm" || size === "md") && !mobileFullScreen;
 
   const modalIsOpen = open !== undefined ? open : rest.isOpen;
   const modalClose = close || rest.onClose;
 
   return (
     <Modal
-      isCentered={isMobile ? false : isCentered}
-      size={isMobile ? "full" : (size || "2xl")}
+      isCentered={isCompactModal ? true : (isMobile ? false : isCentered)}
+      size={isCompactModal ? (size || "md") : (isMobile ? "full" : (size || "2xl"))}
       isOpen={modalIsOpen}
       onClose={modalClose}
-      motionPreset={isMobile ? "none" : undefined}
+      motionPreset={isMobile && !isCompactModal ? "none" : undefined}
       {...rest}
     >
       <ModalOverlay bg="blackAlpha.700" backdropFilter="blur(4px)" />
       <ModalContent
-        w={isMobile ? "100vw" : undefined}
-        maxW={isMobile ? "100vw" : undefined}
-        h={isMobile ? (mobileFullScreen ? "100dvh" : undefined) : undefined}
-        maxH={isMobile ? (mobileFullScreen ? "100dvh" : "92dvh") : undefined}
-        m={isMobile ? 0 : undefined}
-        position={isMobile ? "fixed" : undefined}
-        bottom={isMobile ? 0 : undefined}
-        left={isMobile ? 0 : undefined}
-        right={isMobile ? 0 : undefined}
-        borderTopRadius={0}
-        borderRadius={isMobile ? 0 : "xl"}
+        w={isCompactModal ? { base: "calc(100vw - 32px)", sm: "440px" } : (isMobile ? "100vw" : undefined)}
+        maxW={isCompactModal ? "440px" : (isMobile ? "100vw" : undefined)}
+        h={isCompactModal ? "auto" : (isMobile ? (mobileFullScreen ? "100dvh" : undefined) : undefined)}
+        maxH={isCompactModal ? "90dvh" : (isMobile ? (mobileFullScreen ? "100dvh" : "92dvh") : undefined)}
+        m={isCompactModal ? "auto" : (isMobile ? 0 : undefined)}
+        position={isCompactModal ? "relative" : (isMobile ? "fixed" : undefined)}
+        bottom={isCompactModal ? undefined : (isMobile ? 0 : undefined)}
+        left={isCompactModal ? undefined : (isMobile ? 0 : undefined)}
+        right={isCompactModal ? undefined : (isMobile ? 0 : undefined)}
+        borderTopRadius={isCompactModal ? { base: "20px", md: "xl" } : 0}
+        borderRadius={isCompactModal ? { base: "20px", md: "xl" } : (isMobile ? 0 : "xl")}
         overflow="hidden"
         boxShadow="2xl"
-        display={isMobile ? "flex" : undefined}
-        flexDirection={isMobile ? "column" : undefined}
+        display={isMobile && !isCompactModal ? "flex" : undefined}
+        flexDirection={isMobile && !isCompactModal ? "column" : undefined}
         bg={useColorModeValue("white", "darkBrand.50")}
         sx={
-          isMobile
+          isMobile && !isCompactModal
             ? {
                 animation: "modalSlideUpMobile 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards",
                 "@keyframes modalSlideUpMobile": {
@@ -91,7 +93,7 @@ const FormModel = observer(({
             color="white"
             borderBottom="1px solid"
             borderColor={isMobile ? "whiteAlpha.200" : borderColor}
-            borderTopRadius={0}
+            borderTopRadius={isCompactModal ? { base: "20px", md: "xl" } : 0}
             borderRadius={0}
             boxShadow="sm"
             flexShrink={0}

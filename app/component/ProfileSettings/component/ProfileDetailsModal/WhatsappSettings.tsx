@@ -20,6 +20,7 @@ import {
   Link,
   Tooltip,
   IconButton,
+  useColorModeValue,
 } from "@chakra-ui/react";
 import { FiCopy, FiCheck, FiExternalLink } from "react-icons/fi";
 import { CompanyStore } from "../../../../store/companyStore/companyStore";
@@ -102,17 +103,25 @@ const WhatsappSettings = ({ user }: any) => {
     }
   };
 
+  const cardBg = useColorModeValue("white", "darkBrand.100");
+  const cardBorder = useColorModeValue("gray.200", "darkBrand.200");
+  const sectionBg = useColorModeValue("gray.50", "darkBrand.50");
+  const textColor = useColorModeValue("gray.800", "gray.100");
+  const subtextColor = useColorModeValue("gray.500", "gray.400");
+  const boxBg = useColorModeValue("white", "darkBrand.50");
+  const exampleBoxBg = useColorModeValue("gray.100", "darkBrand.200");
+
   return (
-    <Box p={4} borderWidth="1px" borderRadius="lg" bg="white" shadow="sm">
+    <Box p={4} borderWidth="1px" borderColor={cardBorder} borderRadius="lg" bg={cardBg} shadow="sm">
       <VStack spacing={5} align="stretch">
         <Box>
-          <Text fontWeight="bold" fontSize="lg">WhatsApp Reminders Config</Text>
-          <Text fontSize="sm" color="gray.500">Configure automated WhatsApp reminders for this clinic.</Text>
+          <Text fontWeight="bold" fontSize="lg" color={textColor}>WhatsApp Reminders Config</Text>
+          <Text fontSize="sm" color={subtextColor}>Configure automated WhatsApp reminders for this clinic.</Text>
         </Box>
-        <Divider />
+        <Divider borderColor={cardBorder} />
         
         <Box>
-          <Text fontWeight="semibold" fontSize="md" mb={3}>BhashSMS API Credentials</Text>
+          <Text fontWeight="semibold" fontSize="md" mb={3} color={textColor}>BhashSMS API Credentials</Text>
           <VStack spacing={3}>
             <CustomInput
               name="user"
@@ -138,9 +147,9 @@ const WhatsappSettings = ({ user }: any) => {
             />
           </VStack>
         </Box>
-        <Divider />
+        <Divider borderColor={cardBorder} />
         <FormControl display="flex" alignItems="center">
-          <FormLabel htmlFor="whatsapp-enabled" mb="0" fontWeight="semibold">
+          <FormLabel htmlFor="whatsapp-enabled" mb="0" fontWeight="semibold" color={textColor}>
             Enable Automated Reminders
           </FormLabel>
           <Switch
@@ -153,27 +162,29 @@ const WhatsappSettings = ({ user }: any) => {
         </FormControl>
 
         {config.enabled && (
-          <VStack spacing={4} align="stretch" mt={2} p={4} bg="gray.50" borderRadius="md" borderWidth="1px">
+          <VStack spacing={4} align="stretch" mt={2} p={4} bg={sectionBg} borderRadius="md" borderWidth="1px" borderColor={cardBorder}>
             <FormControl>
-              <FormLabel fontSize="sm" fontWeight="semibold">Reminder Time</FormLabel>
+              <FormLabel fontSize="sm" fontWeight="semibold" color={textColor}>Reminder Time</FormLabel>
               <Select
                 name="reminderTime"
                 value={config.reminderTime}
                 onChange={handleChange}
-                bg="white"
+                bg={boxBg}
+                borderColor={cardBorder}
+                color={textColor}
               >
                 {Array.from({ length: 48 }).map((_, i) => {
                   const hour = Math.floor(i / 2).toString().padStart(2, '0');
                   const minute = i % 2 === 0 ? '00' : '30';
                   const timeStr = `${hour}:${minute}`;
                   return (
-                    <option key={timeStr} value={timeStr}>
+                    <option key={timeStr} value={timeStr} style={{ background: 'var(--chakra-colors-darkBrand-50, #1A202C)' }}>
                       {timeStr}
                     </option>
                   );
                 })}
               </Select>
-              <Text fontSize="xs" color="gray.500" mt={1}>
+              <Text fontSize="xs" color={subtextColor} mt={1}>
                 Time of day when the automated reminders will be sent.
               </Text>
             </FormControl>
@@ -186,8 +197,8 @@ const WhatsappSettings = ({ user }: any) => {
                   Make sure to create a template named <Code bg="yellow.200" color="black" px={2} py={0.5} borderRadius="md" fontWeight="bold" fontSize="sm" border="1px solid" borderColor="yellow.400">daily_appointment_update</Code> in your BhashSMS dashboard.
                   <br /><br />
                   <Text fontWeight="bold" mb={1}>Example Template Format:</Text>
-                  <Box position="relative" p={3} bg="white" borderRadius="md" borderWidth="1px" borderColor="blue.200">
-                    <Text fontSize="xs" color="gray.700" pr={8}>
+                  <Box position="relative" p={3} bg={boxBg} borderRadius="md" borderWidth="1px" borderColor={cardBorder}>
+                    <Text fontSize="xs" color={textColor} pr={8}>
                       {templateText}
                     </Text>
                     <Tooltip label={hasCopied ? "Copied!" : "Copy Template"} placement="top">
@@ -208,13 +219,13 @@ const WhatsappSettings = ({ user }: any) => {
                     <Text as="span" fontStyle="italic" display="block">
                       Variables used: <b>{"{{1}}"}</b> = Patient Name, <b>{"{{2}}"}</b> = Date, <b>{"{{3}}"}</b> = Time
                     </Text>
-                    <Text as="span" fontSize="xs" color="orange.600" fontWeight="semibold" display="block" mt={1}>
+                    <Text as="span" fontSize="xs" color="orange.400" fontWeight="semibold" display="block" mt={1}>
                       💡 Note: You can customize the Clinic Name and Phone Number in BhashSMS, but the variables {"{{1}}, {{2}}, {{3}}"} must be kept exactly as shown.
                     </Text>
                   </Box>
-                  <Box mt={3} p={3} bg="gray.100" borderRadius="md" borderWidth="1px" borderColor="gray.300">
-                    <Text fontWeight="bold" mb={1} fontSize="xs" color="gray.600">How it looks to the patient:</Text>
-                    <Text fontSize="xs" color="gray.700" fontStyle="italic">
+                  <Box mt={3} p={3} bg={exampleBoxBg} borderRadius="md" borderWidth="1px" borderColor={cardBorder}>
+                    <Text fontWeight="bold" mb={1} fontSize="xs" color={subtextColor}>How it looks to the patient:</Text>
+                    <Text fontSize="xs" color={textColor} fontStyle="italic">
                       "Dear Rahul, This is a reminder of your appointment scheduled for 18-Oct-2023 at 10:30 AM with {clinicName === '[Clinic Name]' ? "Dr. Virmani's Dental Centre, Rohini" : clinicName}. If you need to reschedule please call on {phone === '[Your Mobile Number]' ? "8851793132" : phone}. Thank you, Team {shortName === '[Clinic Name]' ? "Dr. Virmani" : shortName}. Do Not reply to the message, only call."
                     </Text>
                   </Box>

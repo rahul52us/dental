@@ -23,7 +23,7 @@ import {
 const SHOWCASE_SLIDES = [
   {
     image:
-      "https://img.freepik.com/free-vector/dentist-examining-boy-dental-chair-doctor-tooth-visit-flat-vector-illustration-stomatology-dentistry_74855-13053.jpg?semt=ais_hybrid&w=1200&q=85",
+      "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85",
     tag: "CARE THAT FEELS DIFFERENT",
     headline: "A brighter practice",
     accent: "starts here.",
@@ -32,7 +32,7 @@ const SHOWCASE_SLIDES = [
   },
   {
     image:
-      "https://img.freepik.com/free-vector/flat-dental-care-concept_23-2148984320.jpg?semt=ais_hybrid&w=1200&q=85",
+      "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1400&q=85",
     tag: "YOUR PRACTICE, IN SYNC",
     headline: "Every detail,",
     accent: "beautifully connected.",
@@ -41,7 +41,7 @@ const SHOWCASE_SLIDES = [
   },
   {
     image:
-      "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85",
+      "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1400&q=85",
     tag: "MADE FOR MODERN DENTISTRY",
     headline: "More time for",
     accent: "what matters.",
@@ -127,51 +127,36 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
         <Box
           w={{ base: "100%", md: "54%" }}
           h={{
-            base: "clamp(128px, 25dvh, 180px)",
-            sm: "clamp(145px, 28dvh, 200px)",
+            base: "clamp(165px, 24dvh, 195px)",
+            sm: "clamp(175px, 25dvh, 210px)",
             md: "auto",
           }}
           minH={{ md: "100%" }}
           flexShrink={0}
           position="relative"
           overflow="hidden"
-          bg="#153C40"
+          bg="#06282D"
         >
+          {/* Base Modern Healthcare Gradient */}
           <Box
             position="absolute"
             inset={0}
-            bgGradient="linear(145deg, #173F43 0%, #227B79 52%, #8CCBC2 100%)"
+            bgGradient="linear(145deg, #06282D 0%, #0D4E55 45%, #147B78 80%, #1FB2A6 100%)"
           />
-          <Box
-            position="absolute"
-            w={{ base: "280px", md: "480px" }}
-            h={{ base: "280px", md: "480px" }}
-            rounded="full"
-            border="1px solid"
-            borderColor="whiteAlpha.300"
-            top={{ base: "60px", md: "120px" }}
-            right={{ base: "-110px", md: "-120px" }}
-          />
-          <Box
-            position="absolute"
-            w={{ base: "190px", md: "320px" }}
-            h={{ base: "190px", md: "320px" }}
-            rounded="full"
-            border="1px solid"
-            borderColor="whiteAlpha.300"
-            top={{ base: "104px", md: "200px" }}
-            right={{ base: "-64px", md: "-40px" }}
-          />
-          <Flex
-            position="absolute"
-            inset={0}
-            align="center"
-            justify="center"
-            color="whiteAlpha.400"
-          >
-            <FaTooth size={220} />
-          </Flex>
 
+          {/* Ambient Lighting Rings */}
+          <Box
+            position="absolute"
+            w={{ base: "260px", md: "460px" }}
+            h={{ base: "260px", md: "460px" }}
+            rounded="full"
+            bg="radial-gradient(circle, rgba(94, 234, 212, 0.15) 0%, transparent 70%)"
+            top={{ base: "-40px", md: "60px" }}
+            right={{ base: "-60px", md: "-80px" }}
+            pointerEvents="none"
+          />
+
+          {/* Photography Slides with smooth blend */}
           {SHOWCASE_SLIDES.map((item, index) => (
             <Box
               key={item.tag}
@@ -189,7 +174,7 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
                 h="100%"
                 objectFit="cover"
                 objectPosition="center"
-                opacity={0.77}
+                opacity={0.35}
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}
@@ -197,33 +182,39 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
             </Box>
           ))}
 
+          {/* Cinematic Vignette Gradient for Crystal Clear Text Readability */}
           <Box
             position="absolute"
             inset={0}
-            bgGradient="linear(to-b, rgba(10,31,34,0.34) 0%, rgba(10,31,34,0.08) 35%, rgba(8,28,31,0.88) 100%)"
+            bgGradient="linear(to-b, rgba(6, 40, 45, 0.42) 0%, rgba(6, 40, 45, 0.12) 40%, rgba(6, 40, 45, 0.82) 100%)"
           />
 
+          {/* Content Layer */}
           <Flex
             position="absolute"
             inset={0}
             direction="column"
             justify="space-between"
-            p={{ base: 4, sm: 5, md: 10, lg: 12 }}
+            p={{ base: 3.5, sm: 4, md: 10, lg: 12 }}
+            pt={{ base: "max(10px, env(safe-area-inset-top, 10px))", sm: 3.5, md: 10 }}
+            pb={{ base: 5, sm: 6, md: 10 }}
           >
+            {/* Top Navigation Bar */}
             <Flex justify="space-between" align="center">
               <HStack spacing={2.5}>
                 <Flex
-                  w={{ base: "36px", md: "44px" }}
-                  h={{ base: "36px", md: "44px" }}
-                  rounded="14px"
+                  w={{ base: "34px", md: "42px" }}
+                  h={{ base: "34px", md: "42px" }}
+                  rounded="12px"
                   align="center"
                   justify="center"
                   color="white"
-                  bg="rgba(255,255,255,0.16)"
-                  border="1px solid rgba(255,255,255,0.26)"
-                  backdropFilter="blur(12px)"
+                  bg="rgba(255,255,255,0.18)"
+                  border="1px solid rgba(255,255,255,0.28)"
+                  backdropFilter="blur(10px)"
+                  boxShadow="0 2px 10px rgba(0,0,0,0.12)"
                 >
-                  <FaTooth size={20} />
+                  <FaTooth size={18} />
                 </Flex>
                 <VStack spacing={0} align="start">
                   <HStack spacing={1.5}>
@@ -236,10 +227,11 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
                       DentalCare
                     </Text>
                     <Badge
-                      bg="#C8F3E9"
-                      color="#155E57"
+                      bg="#99F6E4"
+                      color="#0F766E"
                       rounded="full"
                       px={1.5}
+                      py={0.2}
                       fontSize="9px"
                       fontWeight="900"
                       letterSpacing="0.5px"
@@ -251,42 +243,46 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
                     color="whiteAlpha.800"
                     fontSize="9px"
                     fontWeight="700"
-                    letterSpacing="1.25px"
+                    letterSpacing="1px"
                     textTransform="uppercase"
                   >
-                    Practice, in harmony
+                    Clinical Suite
                   </Text>
                 </VStack>
               </HStack>
 
+              {/* Status Pill - Strictly No-Wrap */}
               <HStack
                 spacing={1.5}
                 rounded="full"
                 px={2.5}
-                py={1.5}
-                bg="rgba(8, 29, 31, 0.52)"
-                border="1px solid rgba(255,255,255,0.18)"
-                backdropFilter="blur(12px)"
+                py={1}
+                bg="rgba(255, 255, 255, 0.16)"
+                border="1px solid rgba(255, 255, 255, 0.24)"
+                backdropFilter="blur(10px)"
+                whiteSpace="nowrap"
+                flexShrink={0}
               >
                 <Box
-                  w="7px"
-                  h="7px"
+                  w="6px"
+                  h="6px"
                   rounded="full"
-                  bg="#6EE7B7"
-                  boxShadow="0 0 10px rgba(110,231,183,0.8)"
+                  bg="#34D399"
+                  boxShadow="0 0 8px #34D399"
                 />
                 <Text
                   color="white"
-                  fontSize="9px"
-                  fontWeight="800"
-                  letterSpacing="0.65px"
+                  fontSize="9.5px"
+                  fontWeight="700"
+                  letterSpacing="0.4px"
                 >
-                  FOR YOUR PRACTICE
+                  CLINIC PORTAL
                 </Text>
               </HStack>
             </Flex>
 
-            <Box maxW={{ md: "520px" }} pt={{ base: 0, md: 0 }}>
+            {/* Headline and Carousel Section */}
+            <Box maxW={{ md: "520px" }}>
               <HStack
                 display={{ base: "none", md: "inline-flex" }}
                 spacing={1.5}
@@ -310,14 +306,13 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
 
               <Text
                 color="white"
-                fontSize={{ base: "22px", sm: "25px", md: "42px", lg: "50px" }}
+                fontSize={{ base: "18px", sm: "21px", md: "40px", lg: "46px" }}
                 fontWeight="800"
-                letterSpacing={{ base: "-0.8px", md: "-1.8px" }}
-                lineHeight={{ base: 1.06, md: 1.03 }}
+                letterSpacing={{ base: "-0.5px", md: "-1.5px" }}
+                lineHeight={{ base: 1.15, md: 1.05 }}
               >
-                {slide.headline}
-                <br />
-                <Text as="span" color="#A7F3D0">
+                {slide.headline}{" "}
+                <Text as="span" color="#5EEAD4" textShadow="0 2px 10px rgba(94, 234, 212, 0.3)">
                   {slide.accent}
                 </Text>
               </Text>
@@ -333,22 +328,24 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
                 {slide.description}
               </Text>
 
-              <HStack spacing={2} mt={{ base: 2, md: 7 }}>
+              {/* Carousel Indicators with Bottom Clearance */}
+              <HStack spacing={1.5} mt={{ base: 1.5, md: 6 }} pb={{ base: 1.5, md: 0 }}>
                 {SHOWCASE_SLIDES.map((item, index) => (
                   <Button
                     key={item.tag}
                     type="button"
                     aria-label={`Show slide ${index + 1}`}
                     onClick={() => setCurrentSlide(index)}
-                    minW={currentSlide === index ? "28px" : "7px"}
-                    w={currentSlide === index ? "28px" : "7px"}
-                    h="7px"
+                    minW={currentSlide === index ? "22px" : "6px"}
+                    w={currentSlide === index ? "22px" : "6px"}
+                    h="6px"
                     p={0}
                     rounded="full"
-                    bg={currentSlide === index ? "#A7F3D0" : "whiteAlpha.600"}
-                    _hover={{ bg: "#A7F3D0" }}
+                    bg={currentSlide === index ? "#5EEAD4" : "whiteAlpha.500"}
+                    boxShadow={currentSlide === index ? "0 0 8px rgba(94, 234, 212, 0.6)" : "none"}
+                    _hover={{ bg: "#5EEAD4" }}
                     _active={{ transform: "none" }}
-                    transition="all 200ms ease"
+                    transition="all 250ms ease"
                   />
                 ))}
               </HStack>
@@ -376,30 +373,22 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
         <Flex
           flex="1"
           direction="column"
-          justify="center"
+          justify={{ base: "space-between", md: "center" }}
           align="center"
           minH={0}
-          overflow="hidden"
-          px={{ base: 5, sm: 8, md: 9, lg: 12 }}
-          pt={{ base: 3, sm: 4, md: 10 }}
-          pb={{ base: "calc(6px + env(safe-area-inset-bottom, 0px))", md: 10 }}
-          bg="white"
+          overflow={{ base: "hidden", md: "auto" }}
+          px={{ base: 4, sm: 7, md: 9, lg: 12 }}
+          pt={{ base: 3.5, sm: 4.5, md: 10 }}
+          pb={{ base: "calc(10px + env(safe-area-inset-bottom, 0px))", md: 10 }}
+          bg={{ base: "#FAFCFC", md: "white" }}
+          roundedTop={{ base: "24px", md: 0 }}
+          mt={{ base: "-16px", md: 0 }}
+          position="relative"
+          zIndex={2}
+          boxShadow={{ base: "0 -8px 24px rgba(0, 0, 0, 0.08)", md: "none" }}
         >
-          <Box w="100%" maxW="410px">
+          <Box w="100%" maxW="410px" h={{ base: "100%", md: "auto" }}>
             {children}
-
-            <HStack
-              display={{ base: "none", md: "flex" }}
-              justify="center"
-              spacing={2}
-              mt={9}
-              color="gray.500"
-            >
-              <Icon as={RiShieldCheckLine} color="#16877D" boxSize={4} />
-              <Text fontSize="xs" fontWeight="600">
-                Your practice data is protected and encrypted
-              </Text>
-            </HStack>
           </Box>
         </Flex>
       </Flex>

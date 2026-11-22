@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   Box,
   Flex,
@@ -115,26 +115,63 @@ const MobileBottomNav: React.FC<MobileBottomNavProps> = observer(
       `${activeColor}2E`
     );
 
+    // Normalize path by removing search params, hashes, and trailing slashes
+    const normalizePath = (p?: string | null): string => {
+      if (!p) return '';
+      const clean = p.split('?')[0].split('#')[0].replace(/\/+$/, '');
+      return clean || '/';
+    };
+
+    // Close the drawer ONLY when the page route actually changes
+    const lastPathnameRef = useRef(pathname);
+    useEffect(() => {
+      if (lastPathnameRef.current !== pathname) {
+        lastPathnameRef.current = pathname;
+        if (openMobileSideDrawer) {
+          setOpenMobileSideDrawer(false);
+        }
+      }
+    }, [pathname, openMobileSideDrawer, setOpenMobileSideDrawer]);
+
     const isItemActive = (item: NavItemConfig): boolean => {
+      const currentPath = normalizePath(pathname);
+
       if (item.isMore) {
         if (openMobileSideDrawer) return true;
-        if (!pathname) return false;
-        const isDashboard = pathname === '/dashboard';
-        const isPatients = pathname.startsWith('/dashboard/patients');
-        const isBook = pathname.startsWith('/dashboard/appointments/book');
-        const isWaitingRoom = pathname.startsWith(
-          '/dashboard/appointments/waiting-room'
-        );
-        return !isDashboard && !isPatients && !isBook && !isWaitingRoom;
+        if (!currentPath) return false;
+
+        const isDashboard = currentPath === '/dashboard';
+        const isPatients =
+          currentPath === '/dashboard/patients' ||
+          currentPath.startsWith('/dashboard/patients/');
+        const isBook =
+          currentPath === '/dashboard/appointments/book' ||
+          currentPath.startsWith('/dashboard/appointments/book/');
+        const isWaitingRoom =
+          currentPath === '/dashboard/appointments/waiting-room' ||
+          currentPath.startsWith('/dashboard/appointments/waiting-room/');
+
+        // If currently on any of the main 4 tabs, "More" must NEVER be active
+        if (isDashboard || isPatients || isBook || isWaitingRoom) {
+          return false;
+        }
+
+        // Active only when visiting secondary sub-modules (e.g. /dashboard/doctors, /dashboard/lab, etc.)
+        return currentPath.startsWith('/dashboard');
       }
 
-      if (!pathname || !item.url) return false;
+      if (!currentPath || !item.url) return false;
 
-      if (item.url === '/dashboard') {
-        return pathname === '/dashboard';
+      const targetPath = normalizePath(item.url);
+
+      if (targetPath === '/dashboard') {
+        return currentPath === '/dashboard';
       }
 
-      return pathname.startsWith(item.url);
+      return (
+        currentPath === targetPath ||
+        currentPath.startsWith(targetPath + '/')
+      );
     };
 
     const handleClick = (item: NavItemConfig) => {
@@ -152,8 +189,12 @@ const MobileBottomNav: React.FC<MobileBottomNavProps> = observer(
       stores.themeStore.applyActiveModuleTheme(item.name);
       onItemClick?.(item);
 
-      if (item.url && pathname !== item.url) {
-        router.push(item.url);
+      if (item.url) {
+        const currentPath = normalizePath(pathname);
+        const targetPath = normalizePath(item.url);
+        if (currentPath !== targetPath) {
+          router.push(item.url);
+        }
       }
     };
 

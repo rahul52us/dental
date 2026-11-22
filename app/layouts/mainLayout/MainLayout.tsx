@@ -9,7 +9,7 @@ interface MainLayoutProps {
   children: ReactNode;
 }
 
-const MainLayout: React.FC<MainLayoutProps> = () => {
+const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const pathname = usePathname();
   const router = useRouter();
   const [isChecking, setIsChecking] = useState(true);
@@ -17,7 +17,13 @@ const MainLayout: React.FC<MainLayoutProps> = () => {
   useEffect(() => {
     // Only run in browser
     if (typeof window !== "undefined") {
-      if (pathname && !pathname.startsWith("/dashboard")) {
+      if (
+        pathname &&
+        !pathname.startsWith("/dashboard") &&
+        pathname !== "/login" &&
+        pathname !== "/login/" &&
+        pathname !== "/"
+      ) {
         router.replace("/login");
       }
       setIsChecking(false);
@@ -33,7 +39,7 @@ const MainLayout: React.FC<MainLayoutProps> = () => {
     );
   }
 
-  return null
+  return <>{children}</>;
 };
 
 export default MainLayout;

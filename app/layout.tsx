@@ -56,9 +56,15 @@ const RootLayout = observer(({ children }: { children: React.ReactNode }) => {
   const getLayout = () => {
     if (
       pathname === "/login" ||
+      pathname === "/login/" ||
       pathname === "/register" ||
+      pathname === "/register/" ||
       pathname === "/forgot-password" ||
-      pathname?.startsWith("/reset-password")
+      pathname === "/forgot-password/" ||
+      pathname?.startsWith("/reset-password") ||
+      pathname === "/" ||
+      !pathname ||
+      pathname === "/index.html"
     ) {
       return AuthenticationLayout;
     } else if (pathname?.startsWith("/dashboard")) {

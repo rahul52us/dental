@@ -976,34 +976,53 @@ const StaffTable = observer(({ onAdd, onEdit, onDelete }: any) => {
         isCentered
         size="md"
       >
-        <VStack spacing={4} p={4} align="center" textAlign="center">
-          <Icon as={FiAlertCircle} w={12} h={12} color={statusUser?.is_active ? "orange.400" : "green.400"} />
+        <VStack spacing={3.5} py={3} px={2} align="center" textAlign="center">
+          <Flex
+            w="54px"
+            h="54px"
+            rounded="full"
+            align="center"
+            justify="center"
+            bg={statusUser?.is_active ? "orange.50" : "green.50"}
+            border="2px solid"
+            borderColor={statusUser?.is_active ? "orange.200" : "green.200"}
+          >
+            <Icon
+              as={FiAlertCircle}
+              w={7}
+              h={7}
+              color={statusUser?.is_active ? "orange.500" : "green.500"}
+            />
+          </Flex>
           <Box>
-            <Text fontSize="lg" fontWeight="medium">
+            <Text fontSize="md" fontWeight="600" color={useColorModeValue("gray.700", "gray.200")}>
               {t("staffs.table.youAreAboutTo", { action: statusUser?.is_active ? t("staffs.table.deactivate").toLowerCase() : t("staffs.table.activate").toLowerCase() })}
             </Text>
-            <Text fontSize="xl" fontWeight="bold" color="blue.600">
+            <Text fontSize="xl" fontWeight="800" color="blue.600" mt={0.5}>
               {statusUser?.name}
             </Text>
           </Box>
-          <Text color="gray.600">
+          <Text color={useColorModeValue("gray.600", "gray.400")} fontSize="sm" maxW="320px">
             {statusUser?.is_active 
               ? t("staffs.table.deactivatingStaff")
               : t("staffs.table.activatingStaff")}
           </Text>
           
-          <Flex gap={4} w="full" pt={4}>
-            <Button variant="ghost" flex={1} onClick={onStatusClose}>
+          <Flex gap={3} w="full" pt={3}>
+            <Button variant="ghost" flex={1} onClick={onStatusClose} borderRadius="xl">
               {t("staffs.table.cancel")}
             </Button>
             <Button 
               colorScheme={statusUser?.is_active ? "orange" : "green"} 
-              flex={1}
+              flex={{ base: 1.2, sm: 1 }}
               onClick={confirmStatusChange}
               isLoading={statusLoading}
               leftIcon={<FiPower />}
+              borderRadius="xl"
+              whiteSpace="nowrap"
+              px={4}
             >
-              {statusUser?.is_active ? t("staffs.table.confirmDeactivation") : t("staffs.table.confirmActivation")}
+              {statusUser?.is_active ? t("staffs.table.deactivate") : t("staffs.table.activate")}
             </Button>
           </Flex>
         </VStack>

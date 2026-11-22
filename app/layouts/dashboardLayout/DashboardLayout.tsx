@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useRef } from 'react';
+import { Suspense, useCallback, useEffect, useRef } from 'react';
 import { observer } from 'mobx-react-lite';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Box, Spinner, useBreakpointValue, useColorModeValue, useMediaQuery, useTheme } from '@chakra-ui/react';
@@ -75,9 +75,9 @@ const DashboardLayout = observer(({ children }: { children: React.ReactNode }) =
     stores.themeStore.applyCssVariables(currentPrimary, currentDarkPrimary);
   }, [currentPrimary, currentDarkPrimary]);
 
-  const closeDrawerModel = () => {
+  const closeDrawerModel = useCallback(() => {
     setOpenMobileSideDrawer(false);
-  };
+  }, [setOpenMobileSideDrawer]);
 
   const handleSidebarItemClick = (item: any) => {
     if (!item.children || item.url) {
