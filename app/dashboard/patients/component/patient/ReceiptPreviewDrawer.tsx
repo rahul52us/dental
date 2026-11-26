@@ -17,6 +17,8 @@ import {
   useBreakpointValue,
 } from '@chakra-ui/react';
 import { FiDownload, FiFileText, FiX } from 'react-icons/fi';
+import PdfPreviewFrame from '../../../../component/common/PdfPreviewFrame';
+import { downloadBlobOrBase64 } from '../../../../config/utils/fileDownload';
 
 interface ReceiptPreviewDrawerProps {
   isOpen: boolean;
@@ -54,19 +56,32 @@ const ReceiptPreviewDrawer: React.FC<ReceiptPreviewDrawerProps> = ({
     }
   }, [pdfBase64, isOpen]);
 
-  const handleDownload = () => {
-    if (!blobUrl) return;
-    const downloadLink = document.createElement('a');
-    downloadLink.href = blobUrl;
-    downloadLink.download = fileName;
-    downloadLink.click();
-    toast({
-      title: "Saved Successfully",
-      description: "Report has been downloaded to your device.",
-      status: "success",
-      duration: 3000,
-      isClosable: true,
-    });
+  const handleDownload = async () => {
+    if (!pdfBase64 && !blobUrl) return;
+    try {
+      await downloadBlobOrBase64({
+        base64: pdfBase64 || undefined,
+        url: blobUrl || undefined,
+        fileName: fileName || 'Document.pdf',
+        mimeType: 'application/pdf',
+        openAfterSave: true,
+      });
+      toast({
+        title: "Saved Successfully",
+        description: "Report has been downloaded to your device.",
+        status: "success",
+        duration: 3000,
+        isClosable: true,
+      });
+    } catch (err: any) {
+      toast({
+        title: "Download Failed",
+        description: err?.message || "Unable to download report.",
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+      });
+    }
   };
 
   return (
@@ -195,12 +210,10 @@ const ReceiptPreviewDrawer: React.FC<ReceiptPreviewDrawerProps> = ({
               flex="1"
               minH={{ base: "calc(100dvh - 120px)", md: "80vh" }}
             >
-              <iframe
+              <PdfPreviewFrame
                 title="Document Preview"
-                src={`${blobUrl}#toolbar=1&navpanes=0&view=FitH`}
-                width="100%"
-                height="100%"
-                style={{ border: 'none', minHeight: '100%' }}
+                url={blobUrl}
+                base64={pdfBase64}
               />
             </Box>
           ) : (

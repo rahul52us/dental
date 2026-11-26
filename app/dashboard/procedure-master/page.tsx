@@ -41,6 +41,7 @@ import {
 } from '@chakra-ui/react';
 import { observer } from 'mobx-react-lite';
 import React, { useEffect, useState, useMemo } from 'react';
+import { CardListSkeleton } from '../../component/common/Loader/ContentSkeleton';
 import {
   FiPlus,
   FiEdit2,
@@ -242,7 +243,7 @@ const ProcedureMaster = observer(() => {
               boxShadow="0 2px 8px rgba(13, 148, 136, 0.25)"
               flex={{ base: 1, sm: "initial" }}
             >
-              + Add Procedure
+              Add Procedure
             </Button>
           </HStack>
         </Flex>
@@ -282,10 +283,7 @@ const ProcedureMaster = observer(() => {
           /* ================= MOBILE CARDS VIEW ================= */
           <Box>
             {procedureStore.procedures.loading ? (
-              <Flex minH="200px" align="center" justify="center" direction="column" gap={3}>
-                <Spinner size="lg" color="teal.500" thickness="3px" />
-                <Text fontSize="13px" color={textFaint}>Loading procedures...</Text>
-              </Flex>
+              <CardListSkeleton count={5} />
             ) : filteredProcedures.length === 0 ? (
               <Flex
                 direction="column"

@@ -1066,41 +1066,27 @@ const CustomInput: React.FC<CustomInputProps> = observer(({
         <FormLabel
           display="flex"
           alignItems="center"
+          justifyContent="space-between"
           gap={2}
-          mb={2}
+          mb={1.5}
+          mr={0}
           {...labelSx}
         >
-          <Box position="relative">
+          <Text
+            color={labelcolor || (colorMode === "light" ? "gray.700" : "gray.200")}
+            fontWeight="700"
+            fontSize="xs"
+            textTransform="uppercase"
+            letterSpacing="wider"
+            lineHeight="short"
+          >
+            {label}
             {required && (
-              <Box
-                position="absolute"
-                top="-9px"
-                right="-10px"
-                zIndex={1}
-              >
-                <Text color="red.500" fontWeight="black" fontSize="md">*</Text>
-              </Box>
-            )}
-            <Box
-              bg="transparent"
-              border="2px solid"
-              borderColor={colorMode === "light" ? "blue.600" : "blue.400"}
-              px={3}
-              py={0.5}
-              borderRadius="full"
-              width="fit-content"
-            >
-              <Text
-                color={colorMode === "light" ? "black" : "white"}
-                fontWeight="black"
-                fontSize="xs"
-                textTransform="uppercase"
-                letterSpacing="wider"
-              >
-                {label}
+              <Text as="span" color="red.500" ml={1} fontWeight="bold">
+                *
               </Text>
-            </Box>
-          </Box>
+            )}
+          </Text>
 
           {labelRightElement}
         </FormLabel>

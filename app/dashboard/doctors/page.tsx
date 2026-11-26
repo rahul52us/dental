@@ -27,6 +27,8 @@ import { tablePageLimit } from "../../component/config/utils/variable";
 import { useTranslation } from "react-i18next";
 
 const DoctorsPage = observer(() => {
+  const drawerBg = useColorModeValue("white", "darkBrand.50");
+  const drawerBodyBg = useColorModeValue("gray.50", "darkBrand.50");
   const [formLoading, setFormLoading] = useState(false);
   const {
     userStore: { createUser, getAllUsers, updateUser },
@@ -190,7 +192,7 @@ const DoctorsPage = observer(() => {
         >
           <DrawerOverlay backdropFilter="blur(5px)" />
           <DrawerContent
-            bg={useColorModeValue("white", "darkBrand.50")}
+            bg={drawerBg}
             borderRadius={{ base: 0, md: "3xl" }}
             boxShadow="2xl"
             w={{ base: "100vw", md: "80vw" }}
@@ -206,9 +208,10 @@ const DoctorsPage = observer(() => {
                 color="white"
                 fontSize={{ base: "md", md: "lg" }}
                 fontWeight="bold"
-                textAlign="center"
-                py={{ base: 3, md: 6 }}
+                textAlign="left"
+                py={{ base: 3.5, md: 6 }}
                 px={{ base: 4, md: 8 }}
+                pr={12}
               >
                 {isDrawerOpen?.type === "edit" ? t("doctors.page.editDoctors") : t("doctors.page.addDoctors")}
               </DrawerHeader>
@@ -217,10 +220,10 @@ const DoctorsPage = observer(() => {
                 bg="whiteAlpha.200"
                 borderRadius="full"
                 _hover={{ bg: "whiteAlpha.300" }}
-                top={{ base: 2, md: 4 }}
-                right={{ base: 2, md: 4 }}
+                top={{ base: 2.5, md: 4 }}
+                right={{ base: 3, md: 4 }}
               />
-              <DrawerBody p={{ base: 3, md: 6 }} pb={{ base: 24, md: 6 }} bg={useColorModeValue("gray.50", "darkBrand.50")} minH={0} overflowY="auto">
+              <DrawerBody p={{ base: 3, md: 6 }} pb={{ base: 24, md: 6 }} bg={drawerBodyBg} minH={0} overflowY="auto">
                 <Form
                   initialData={
                     isDrawerOpen?.type === "edit"

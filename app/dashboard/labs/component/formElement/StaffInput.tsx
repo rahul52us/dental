@@ -26,28 +26,35 @@ interface StaffInputProps {
 }
 
 const StaffInput = ({ values, setFieldValue, errors }: StaffInputProps) => {
+  const cardBg = useColorModeValue("white", "darkBrand.100");
+  const borderColor = useColorModeValue("gray.200", "darkBrand.200");
+  const titleColor = useColorModeValue("gray.800", "white");
+  const itemBg = useColorModeValue("gray.50", "whiteAlpha.50");
+  const staffList = Array.isArray(values?.staffs) ? values.staffs : [];
+
   return (
     <FieldArray name="staffs">
       {({ remove, push }) => (
         <Box
-          bg={useColorModeValue("white", "darkBrand.100")}
+          bg={cardBg}
           borderWidth="1px"
-          borderColor={useColorModeValue("gray.200", "darkBrand.200")}
+          borderColor={borderColor}
           p={4}
           borderRadius="xl"
           boxShadow="md"
+          mt={4}
         >
-          <Text fontWeight="bold" fontSize="lg" mb={4} color={useColorModeValue("gray.800", "white")}>
+          <Text fontWeight="bold" fontSize="lg" mb={4} color={titleColor}>
             Staff Members
           </Text>
 
           <Grid templateColumns={{ base: "1fr", md: "1fr" }} gap={6}>
-            {values.staffs.map((staffs, index) => (
+            {staffList.map((staffs, index) => (
               <Box
                 key={index}
                 borderWidth="1px"
-                borderColor={useColorModeValue("gray.200", "darkBrand.200")}
-                bg={useColorModeValue("gray.50", "whiteAlpha.50")}
+                borderColor={borderColor}
+                bg={itemBg}
                 borderRadius="xl"
                 p={3}
                 position="relative"
@@ -98,7 +105,7 @@ const StaffInput = ({ values, setFieldValue, errors }: StaffInputProps) => {
                   mt={2}
                   onClick={() => remove(index)}
                   float="right"
-                  isDisabled={values.staffs.length === 1} // prevent removing last staffs
+                  isDisabled={staffList.length <= 1} // prevent removing last staffs
                 />
               </Box>
             ))}

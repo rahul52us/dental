@@ -24,6 +24,8 @@ import CustomDrawer from "../../component/common/Drawer/CustomDrawer";
 import LineItems from "./component/LineItems/LineItems";
 
 const DealerPage = observer(() => {
+  const drawerBg = useColorModeValue("white", "darkBrand.50");
+  const drawerBodyBg = useColorModeValue("gray.50", "gray.900");
   const [formLoading, setFormLoading] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
@@ -161,7 +163,7 @@ const DealerPage = observer(() => {
         >
           <DrawerOverlay backdropFilter="blur(5px)" />
           <DrawerContent
-            bg="white"
+            bg={drawerBg}
             borderRadius={{ base: 0, md: "3xl" }}
             boxShadow="2xl"
             w={{ base: "100vw", md: "80vw" }}
@@ -177,9 +179,10 @@ const DealerPage = observer(() => {
                 color="white"
                 fontSize={{ base: "md", md: "lg" }}
                 fontWeight="bold"
-                textAlign="center"
-                py={{ base: 3, md: 6 }}
+                textAlign="left"
+                py={{ base: 3.5, md: 6 }}
                 px={{ base: 4, md: 8 }}
+                pr={12}
               >
                 {isDrawerOpen?.type === "edit" ? "Edit Dealer" : "Add Dealer"}
               </DrawerHeader>
@@ -188,10 +191,10 @@ const DealerPage = observer(() => {
                 bg="whiteAlpha.200"
                 borderRadius="full"
                 _hover={{ bg: "whiteAlpha.300" }}
-                top={{ base: 2, md: 4 }}
-                right={{ base: 2, md: 4 }}
+                top={{ base: 2.5, md: 4 }}
+                right={{ base: 3, md: 4 }}
               />
-              <DrawerBody p={{ base: 2, md: 6 }} bg={useColorModeValue("gray.50", "gray.900")} minH={0} overflowY="auto">
+              <DrawerBody p={{ base: 3, md: 6 }} pb={{ base: 24, md: 6 }} bg={drawerBodyBg} minH={0} overflowY="auto">
                 <Form
                   initialData={
                     isDrawerOpen?.type === "edit"

@@ -1,5 +1,6 @@
 import { makeAutoObservable } from "mobx";
 import axios from "axios";
+import { downloadBlobOrBase64 } from "../../config/utils/fileDownload";
 import { authStore } from "../authStore/authStore";
 
 class EventsStore {
@@ -82,12 +83,12 @@ class EventsStore {
           responseType: "blob",
         }
       );
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement("a");
-      link.href = url;
-      link.setAttribute("download", "event.xlsx");
-      document.body.appendChild(link);
-      link.click();
+      await downloadBlobOrBase64({
+        blob: new Blob([response.data]),
+        fileName: "event.xlsx",
+        mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        openAfterSave: true,
+      });
       return {
         data: "Testimonial list downloaded successfully",
       };

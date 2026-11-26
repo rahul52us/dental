@@ -16,6 +16,8 @@ import {
   Icon,
 } from '@chakra-ui/react';
 import { FiDownload, FiFileText, FiPrinter } from 'react-icons/fi';
+import PdfPreviewFrame from './common/PdfPreviewFrame';
+import { downloadBlobOrBase64 } from '../config/utils/fileDownload';
 
 interface ReceiptPreviewDrawerProps {
   isOpen: boolean;
@@ -52,19 +54,32 @@ const ReceiptPreviewDrawer: React.FC<ReceiptPreviewDrawerProps> = ({
     }
   }, [pdfBase64, isOpen]);
 
-  const handleDownload = () => {
-    if (!blobUrl) return;
-    const downloadLink = document.createElement('a');
-    downloadLink.href = blobUrl;
-    downloadLink.download = fileName;
-    downloadLink.click();
-    toast({
-      title: "Saved Successfully",
-      description: "Receipt has been downloaded to your device.",
-      status: "success",
-      duration: 3000,
-      isClosable: true,
-    });
+  const handleDownload = async () => {
+    if (!pdfBase64 && !blobUrl) return;
+    try {
+      await downloadBlobOrBase64({
+        base64: pdfBase64 || undefined,
+        url: blobUrl || undefined,
+        fileName: fileName || 'Receipt.pdf',
+        mimeType: 'application/pdf',
+        openAfterSave: true,
+      });
+      toast({
+        title: "Saved Successfully",
+        description: "Receipt has been downloaded to your device.",
+        status: "success",
+        duration: 3000,
+        isClosable: true,
+      });
+    } catch (err: any) {
+      toast({
+        title: "Download Failed",
+        description: err?.message || "Unable to save receipt.",
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+      });
+    }
   };
 
   return (
@@ -120,12 +135,10 @@ const ReceiptPreviewDrawer: React.FC<ReceiptPreviewDrawerProps> = ({
               flex="1"
               minH="80vh"
             >
-              <iframe
+              <PdfPreviewFrame
                 title="Receipt Preview"
-                src={`${blobUrl}#toolbar=1&navpanes=0&view=FitH`}
-                width="100%"
-                height="100%"
-                style={{ border: 'none' }}
+                url={blobUrl}
+                base64={pdfBase64}
               />
             </Box>
           ) : (

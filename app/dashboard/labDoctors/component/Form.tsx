@@ -37,6 +37,9 @@ const Form = observer(({ loading, initialData, onSubmit, isOpen, onClose, isEdit
   const borderColor = useColorModeValue("brand.200", "darkBrand.200");
   const staffBoxBg = useColorModeValue("gray.50", "whiteAlpha.50");
   const textColor = useColorModeValue("gray.800", "gray.100");
+  const cancelColor = useColorModeValue("gray.700", "gray.200");
+  const cancelBorder = useColorModeValue("gray.300", "whiteAlpha.300");
+  const cancelHoverBg = useColorModeValue("gray.100", "whiteAlpha.100");
 
   useEffect(() => {
     if (initialData) {
@@ -94,9 +97,9 @@ const Form = observer(({ loading, initialData, onSubmit, isOpen, onClose, isEdit
                     <HStack spacing={3} w={{ base: "100%", md: "auto" }}>
                       <Button
                         variant="outline"
-                        color={useColorModeValue("gray.700", "gray.200")}
-                        borderColor={useColorModeValue("gray.300", "whiteAlpha.300")}
-                        _hover={{ bg: useColorModeValue("gray.100", "whiteAlpha.100") }}
+                        color={cancelColor}
+                        borderColor={cancelBorder}
+                        _hover={{ bg: cancelHoverBg }}
                         onClick={onClose}
                         borderRadius="xl"
                         flex={{ base: 1, md: "initial" }}

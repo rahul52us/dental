@@ -53,6 +53,9 @@ import { adultTeeth, childTeeth } from "../../../component/common/TeethModel/Den
 import PatientAccountHistory from "../../patients/component/patient/PatientAccountHistory";
 import CustomTable from "../../../component/config/component/CustomTable/CustomTable";
 import Pagination from "../../../component/config/component/pagination/Pagination";
+import PdfPreviewFrame from "../../../component/common/PdfPreviewFrame";
+import { CardListSkeleton, TableSkeleton } from "../../../component/common/Loader/ContentSkeleton";
+import { downloadBlobOrBase64, openFileExternally } from "../../../config/utils/fileDownload";
 
 interface WorkDoneListProps {
   patientDetails: any;
@@ -1036,18 +1039,11 @@ const WorkDoneList = observer(({ patientDetails, treatmentId, onEdit }: WorkDone
 
       <VStack align="stretch" spacing={4}>
         {workDone.loading ? (
-          <Center py={10}>
-            <VStack spacing={4}>
-              <Spinner
-                thickness="4px"
-                speed="0.65s"
-                emptyColor="gray.200"
-                color="blue.500"
-                size="xl"
-              />
-              <Text color="gray.700" fontSize="sm" fontWeight="medium">Fetching clinical history...</Text>
-            </VStack>
-          </Center>
+          isTableView === "table" ? (
+            <TableSkeleton rows={5} columns={6} />
+          ) : (
+            <CardListSkeleton count={4} />
+          )
         ) : displayedRecords.length === 0 ? (
           <VStack py={14} bg={cardBg} borderRadius="2xl" border="1px dashed" borderColor={borderSubtle}>
             <Icon as={FiActivity} fontSize="40px" color="gray.300" />
@@ -1737,13 +1733,18 @@ const WorkDoneList = observer(({ patientDetails, treatmentId, onEdit }: WorkDone
             leftIcon={<FiDownload />}
             borderRadius="xl"
             fontWeight="800"
-            onClick={() => {
-              const link = document.createElement("a");
-              link.href = tablePreviewDrawer.url;
-              link.download = `WorkDone_Table_${patientDetails?.name || 'Report'}.pdf`;
-              document.body.appendChild(link);
-              link.click();
-              document.body.removeChild(link);
+            onClick={async () => {
+              try {
+                await downloadBlobOrBase64({
+                  url: tablePreviewDrawer.url,
+                  fileName: `WorkDone_Table_${patientDetails?.name || 'Report'}.pdf`,
+                  mimeType: "application/pdf",
+                  openAfterSave: true,
+                });
+                openNotification({ type: "success", title: "PDF Saved", message: "Table report saved to Downloads." });
+              } catch (err: any) {
+                openNotification({ type: "error", title: "Download Failed", message: err?.message || "Unable to save PDF" });
+              }
             }}
           >
             Download PDF
@@ -1782,8 +1783,14 @@ const WorkDoneList = observer(({ patientDetails, treatmentId, onEdit }: WorkDone
                 size="xs"
                 variant="outline"
                 borderRadius="lg"
-                onClick={() => {
-                  if (tablePreviewDrawer.url) window.open(tablePreviewDrawer.url, "_blank");
+                onClick={async () => {
+                  if (tablePreviewDrawer.url) {
+                    await openFileExternally({
+                      url: tablePreviewDrawer.url,
+                      fileName: `WorkDone_Table_${patientDetails?.name || 'Report'}.pdf`,
+                      mimeType: "application/pdf",
+                    });
+                  }
                 }}
               >
                 Open Fullscreen
@@ -1793,13 +1800,18 @@ const WorkDoneList = observer(({ patientDetails, treatmentId, onEdit }: WorkDone
                 size="xs"
                 leftIcon={<FiDownload />}
                 borderRadius="lg"
-                onClick={() => {
-                  const link = document.createElement("a");
-                  link.href = tablePreviewDrawer.url;
-                  link.download = `WorkDone_Table_${patientDetails?.name || 'Report'}.pdf`;
-                  document.body.appendChild(link);
-                  link.click();
-                  document.body.removeChild(link);
+                onClick={async () => {
+                  try {
+                    await downloadBlobOrBase64({
+                      url: tablePreviewDrawer.url,
+                      fileName: `WorkDone_Table_${patientDetails?.name || 'Report'}.pdf`,
+                      mimeType: "application/pdf",
+                      openAfterSave: true,
+                    });
+                    openNotification({ type: "success", title: "PDF Saved", message: "Table report saved to Downloads." });
+                  } catch (err: any) {
+                    openNotification({ type: "error", title: "Download Failed", message: err?.message || "Unable to save PDF" });
+                  }
                 }}
               >
                 Download PDF
@@ -1807,7 +1819,7 @@ const WorkDoneList = observer(({ patientDetails, treatmentId, onEdit }: WorkDone
             </HStack>
           </Flex>
           <Box flex={1} height={{ base: "calc(100dvh - 170px)", md: "calc(100vh - 160px)" }} bg="gray.100" borderRadius="xl" overflow="hidden" border="1px solid" borderColor="gray.200">
-            <iframe src={`${tablePreviewDrawer.url}#toolbar=1&navpanes=0&view=FitH`} width="100%" height="100%" style={{ border: 'none' }} title="Table Preview" />
+            <PdfPreviewFrame url={tablePreviewDrawer.url} title="Table Preview" />
           </Box>
         </Box>
       </CustomDrawer>
@@ -2246,13 +2258,19 @@ const PrescriptionPrintDrawer = observer(({ isOpen, onClose, workDoneId, patient
                   <VStack align="stretch" spacing={6}>
 
                     {/* Header Context */}
-                    <Box bg="blue.50" p={4} borderRadius="2xl" border="1px solid" borderColor="blue.100">
-                      <HStack justify="space-between" mb={1}>
+                    <Box bg="blue.50" p={{ base: 3, md: 4 }} borderRadius="2xl" border="1px solid" borderColor="blue.100">
+                      <Flex
+                        justify="space-between"
+                        align={{ base: "stretch", md: "center" }}
+                        direction={{ base: "column", md: "row" }}
+                        gap={3}
+                        mb={1}
+                      >
                         <VStack align="start" spacing={0}>
                           <Text fontSize="10px" fontWeight="1000" color="blue.500" letterSpacing="0.1em">DOCUMENT READY</Text>
                           <Text fontSize="14px" fontWeight="900" color="blue.700">Clinical Report Generation</Text>
                         </VStack>
-                        <HStack spacing={3}>
+                        <Flex gap={2} flexWrap="wrap">
                           <Button
                             size="sm"
                             colorScheme="purple"
@@ -2261,6 +2279,9 @@ const PrescriptionPrintDrawer = observer(({ isOpen, onClose, workDoneId, patient
                             borderRadius="lg"
                             fontSize="11px"
                             fontWeight="bold"
+                            whiteSpace="normal"
+                            h="auto"
+                            py={2}
                             onClick={onOpenFilteredReport}
                           >
                             PRINT WORK AND PRESCRIPTION
@@ -2302,8 +2323,8 @@ const PrescriptionPrintDrawer = observer(({ isOpen, onClose, workDoneId, patient
                           >
                             CANCEL
                           </Button>
-                        </HStack>
-                      </HStack>
+                        </Flex>
+                      </Flex>
                     </Box>
 
                     {/* Layout Grid: Form and List */}
@@ -2383,7 +2404,7 @@ const PrescriptionPrintDrawer = observer(({ isOpen, onClose, workDoneId, patient
                               />
                             </Box>
 
-                            <SimpleGrid columns={3} spacing={3} w="full">
+                            <SimpleGrid columns={{ base: 1, sm: 3 }} spacing={3} w="full">
                               <Box>
                                 <Text fontSize="10px" fontWeight="900" color="gray.700" mb={1.5}>BASIC SALT</Text>
                                 <CreatableSelect
@@ -2623,12 +2644,12 @@ const PrescriptionPrintDrawer = observer(({ isOpen, onClose, workDoneId, patient
             onClick={async () => {
               setLoading(true);
               try {
-                // We use the same blob logic or trigger the download
-                // Actually, downloading from blob is easy:
-                const link = document.createElement('a');
-                link.href = previewDrawer.url;
-                link.download = `Clinical_Report_${workDoneId}.pdf`;
-                link.click();
+                await downloadBlobOrBase64({
+                  url: previewDrawer.url,
+                  fileName: `Clinical_Report_${workDoneId}.pdf`,
+                  mimeType: "application/pdf",
+                  openAfterSave: true,
+                });
               } finally {
                 setLoading(false);
               }
@@ -2638,14 +2659,8 @@ const PrescriptionPrintDrawer = observer(({ isOpen, onClose, workDoneId, patient
           </Button>
         }
       >
-        <Box p={4} h="calc(100vh - 100px)">
-          <iframe
-            src={`${previewDrawer.url}#toolbar=1&navpanes=0&view=FitH`}
-            width="100%"
-            height="100%"
-            style={{ borderRadius: '16px', border: '1px solid #E2E8F0' }}
-            title="PDF Preview"
-          />
+        <Box p={{ base: 2, md: 4 }} h="calc(100vh - 100px)">
+          <PdfPreviewFrame url={previewDrawer.url} title="PDF Preview" />
         </Box>
       </CustomDrawer>
     </CustomDrawer>
@@ -2863,25 +2878,21 @@ const FilteredWorkDoneModal = observer(({ isOpen, onClose, patientId, treatmentI
             colorScheme="purple"
             leftIcon={<FiDownload />}
             borderRadius="lg"
-            onClick={() => {
-              const link = document.createElement('a');
-              link.href = previewDrawer.url;
-              link.download = `Filtered_Report_${patientId}.pdf`;
-              link.click();
+            onClick={async () => {
+              await downloadBlobOrBase64({
+                url: previewDrawer.url,
+                fileName: `Filtered_Report_${patientId}.pdf`,
+                mimeType: "application/pdf",
+                openAfterSave: true,
+              });
             }}
           >
             DOWNLOAD PDF
           </Button>
         }
       >
-        <Box p={4} h="calc(100vh - 100px)">
-          <iframe
-            src={`${previewDrawer.url}#toolbar=1&navpanes=0&view=FitH`}
-            width="100%"
-            height="100%"
-            style={{ borderRadius: '16px', border: '1px solid #E2E8F0' }}
-            title="PDF Preview"
-          />
+        <Box p={{ base: 2, md: 4 }} h="calc(100vh - 100px)">
+          <PdfPreviewFrame url={previewDrawer.url} title="PDF Preview" />
         </Box>
       </CustomDrawer>
     </Modal>
@@ -3391,19 +3402,21 @@ const DailyPrescriptionDrawer = observer(({ isOpen, onClose, patientId, mode, fi
             colorScheme="purple"
             leftIcon={<FiDownload />}
             borderRadius="lg"
-            onClick={() => {
-              const link = document.createElement('a');
-              link.href = previewDrawer.url;
-              link.download = `Daily_Report_${patientId}.pdf`;
-              link.click();
+            onClick={async () => {
+              await downloadBlobOrBase64({
+                url: previewDrawer.url,
+                fileName: `Daily_Report_${patientId}.pdf`,
+                mimeType: "application/pdf",
+                openAfterSave: true,
+              });
             }}
           >
             DOWNLOAD PDF
           </Button>
         }
       >
-        <Box p={4} h="calc(100vh - 100px)">
-          <iframe src={`${previewDrawer.url}#toolbar=1&navpanes=0&view=FitH`} width="100%" height="100%" style={{ borderRadius: '16px', border: '1px solid #E2E8F0' }} title="PDF Preview" />
+        <Box p={{ base: 2, md: 4 }} h="calc(100vh - 100px)">
+          <PdfPreviewFrame url={previewDrawer.url} title="PDF Preview" />
         </Box>
       </CustomDrawer>
 

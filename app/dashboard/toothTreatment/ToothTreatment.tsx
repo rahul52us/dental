@@ -1586,19 +1586,19 @@ const TreatmentList = observer(({ isPatient, patientDetails, defaultTab }: any) 
           title={`Work Done: ${openWorkDone.data?.patient?.name || patientDetails?.name || "Patient"}`}
           width={{ base: "100%", md: "90%" }}
         >
-          <Box px={6}>
+          <Box px={{ base: 2, md: 6 }}>
             <Tabs variant="line" colorScheme="blue" index={workDoneTab} onChange={(idx) => setWorkDoneTab(idx)} isLazy lazyBehavior="unmount">
-              <TabList mb="1em">
-                <Tab fontWeight="bold" fontSize="14px" px={6} _selected={{ color: "blue.700", borderColor: "blue.600", borderBottomWidth: "3px", bg: "blue.100", borderTopRadius: "lg" }}>
+              <TabList mb="1em" overflowX="auto" overflowY="hidden" sx={{ scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } }}>
+                <Tab fontWeight="bold" fontSize={{ base: "xs", md: "14px" }} px={{ base: 3, md: 6 }} whiteSpace="nowrap" flexShrink={0} _selected={{ color: "blue.700", borderColor: "blue.600", borderBottomWidth: "3px", bg: "blue.100", borderTopRadius: "lg" }}>
                   New Work Entry
                 </Tab>
-                <Tab fontWeight="bold" fontSize="14px" px={6} _selected={{ color: "blue.700", borderColor: "blue.600", borderBottomWidth: "3px", bg: "blue.100", borderTopRadius: "lg" }}>
-                  <Tooltip label="To View full work go to main Work Done History" hasArrow placement="top">
-                    <span>Previous work done entered through tmt Plan</span>
+                <Tab fontWeight="bold" fontSize={{ base: "xs", md: "14px" }} px={{ base: 3, md: 6 }} whiteSpace="nowrap" flexShrink={0} _selected={{ color: "blue.700", borderColor: "blue.600", borderBottomWidth: "3px", bg: "blue.100", borderTopRadius: "lg" }}>
+                  <Tooltip label="Previous work done entered through treatment plan" hasArrow placement="top">
+                    <span>Plan Work History</span>
                   </Tooltip>
                 </Tab>
-                <Tab fontWeight="bold" fontSize="14px" px={6} _selected={{ color: "blue.700", borderColor: "blue.600", borderBottomWidth: "3px", bg: "blue.100", borderTopRadius: "lg" }}>
-                  All Work Done History
+                <Tab fontWeight="bold" fontSize={{ base: "xs", md: "14px" }} px={{ base: 3, md: 6 }} whiteSpace="nowrap" flexShrink={0} _selected={{ color: "blue.700", borderColor: "blue.600", borderBottomWidth: "3px", bg: "blue.100", borderTopRadius: "lg" }}>
+                  All Work History
                 </Tab>
               </TabList>
               <TabPanels>

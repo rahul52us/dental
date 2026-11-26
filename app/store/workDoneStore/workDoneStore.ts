@@ -1,6 +1,7 @@
 import { makeAutoObservable } from "mobx";
 import axios from "axios";
 import { authStore } from "../authStore/authStore";
+import { downloadBlobOrBase64, openFileExternally } from "../../config/utils/fileDownload";
 
 interface WorkDone {
   data: any[];
@@ -704,29 +705,19 @@ class WorkDoneStore {
 
       if (data.status === "success") {
         const base64Data = data.data;
-        const byteCharacters = atob(base64Data);
-        const byteNumbers = new Array(byteCharacters.length);
-        for (let i = 0; i < byteCharacters.length; i++) {
-          byteNumbers[i] = byteCharacters.charCodeAt(i);
-        }
-        const byteArray = new Uint8Array(byteNumbers);
-        const blob = new Blob([byteArray], { type: "application/pdf" });
-
-        const url = window.URL.createObjectURL(blob);
-
         if (params.isPreview) {
-          window.open(url, '_blank');
+          await openFileExternally({
+            base64: base64Data,
+            fileName: `Filtered_Report_${patientId}.pdf`,
+            mimeType: "application/pdf",
+          });
         } else {
-          const link = document.createElement("a");
-          link.href = url;
-          link.setAttribute("download", `Filtered_Report_${patientId}.pdf`);
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-        }
-
-        if (!params.isPreview) {
-          window.URL.revokeObjectURL(url);
+          await downloadBlobOrBase64({
+            base64: base64Data,
+            fileName: `Filtered_Report_${patientId}.pdf`,
+            mimeType: "application/pdf",
+            openAfterSave: true,
+          });
         }
       }
     } catch (err) {
@@ -741,22 +732,12 @@ class WorkDoneStore {
   downloadPaymentReceipt = async (workDoneId: string, paymentId: string) => {
     try {
       const base64Data = await this.fetchPaymentReceiptBase64(workDoneId, paymentId);
-      const byteCharacters = atob(base64Data);
-      const byteNumbers = new Array(byteCharacters.length);
-      for (let i = 0; i < byteCharacters.length; i++) {
-        byteNumbers[i] = byteCharacters.charCodeAt(i);
-      }
-      const byteArray = new Uint8Array(byteNumbers);
-      const blob = new Blob([byteArray], { type: "application/pdf" });
-
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.setAttribute("download", `Payment_Receipt_${workDoneId}_${paymentId}.pdf`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+      await downloadBlobOrBase64({
+        base64: base64Data,
+        fileName: `Payment_Receipt_${workDoneId}_${paymentId}.pdf`,
+        mimeType: "application/pdf",
+        openAfterSave: true,
+      });
     } catch (err) {
       console.error("Error downloading payment receipt PDF:", err);
       throw err;
@@ -801,23 +782,12 @@ class WorkDoneStore {
       const { data } = await axios.post(`/workDone/generate-daily-report/${patientId}?company=${compId}&date=${params.date}`, params);
 
       if (data.status === "success") {
-        const base64Data = data.data;
-        const byteCharacters = atob(base64Data);
-        const byteNumbers = new Array(byteCharacters.length);
-        for (let i = 0; i < byteCharacters.length; i++) {
-          byteNumbers[i] = byteCharacters.charCodeAt(i);
-        }
-        const byteArray = new Uint8Array(byteNumbers);
-        const blob = new Blob([byteArray], { type: "application/pdf" });
-
-        const url = window.URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.setAttribute("download", `Daily_Report_${patientId}_${params.date}.pdf`);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        window.URL.revokeObjectURL(url);
+        await downloadBlobOrBase64({
+          base64: data.data,
+          fileName: `Daily_Report_${patientId}_${params.date}.pdf`,
+          mimeType: "application/pdf",
+          openAfterSave: true,
+        });
       }
     } catch (err) {
       console.error("Error downloading daily report PDF:", err);

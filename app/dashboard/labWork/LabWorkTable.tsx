@@ -1,5 +1,6 @@
 "use client";
 import { CardListSkeleton } from "../../component/common/Loader/ContentSkeleton";
+import { downloadBlobOrBase64 } from "../../config/utils/fileDownload";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
@@ -381,24 +382,12 @@ const LabWorkTable = observer(({ patientId, patientDetails, isDrawer, defaultWor
           setIsPreviewOpen(true);
         } else {
           const { fileName, fileData } = response.data;
-        const byteCharacters = atob(fileData);
-        const byteNumbers = new Array(byteCharacters.length);
-        for (let i = 0; i < byteCharacters.length; i++) {
-          byteNumbers[i] = byteCharacters.charCodeAt(i);
-        }
-        const byteArray = new Uint8Array(byteNumbers);
-        const blob = new Blob([byteArray], {
-          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        });
-
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        window.URL.revokeObjectURL(url);
+          await downloadBlobOrBase64({
+            base64: fileData,
+            fileName: fileName || "LabWork_Report.xlsx",
+            mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            openAfterSave: true,
+          });
 
         toast({
           type: "success",

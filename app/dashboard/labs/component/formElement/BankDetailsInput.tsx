@@ -46,15 +46,20 @@ const BankDetailsInput = ({
   setFieldValue,
   errors,
 }: BankDetailsInputProps) => {
-  const primaryIndex = values.bankAccounts.findIndex((b) => b.primary);
+  const bankAccounts = Array.isArray(values?.bankAccounts) ? values.bankAccounts : [];
+  const primaryIndex = bankAccounts.findIndex((b) => b.primary);
 
   const [isOpen, setIsOpen] = useState(false);
   const [deleteIndex, setDeleteIndex] = useState<number | null>(null);
   const cancelRef = useRef<any>(null);
 
+  const cardBorderColor = useColorModeValue("gray.200", "darkBrand.200");
+  const cardBg = useColorModeValue("white", "darkBrand.100");
+  const dashedBg = useColorModeValue("gray.50", "whiteAlpha.50");
+
   const handlePrimaryChange = (val: string) => {
     const idx = parseInt(val, 10);
-    const updatedBanks = values.bankAccounts.map((b, i) => ({
+    const updatedBanks = bankAccounts.map((b, i) => ({
       ...b,
       primary: i === idx,
     }));
@@ -75,13 +80,13 @@ const BankDetailsInput = ({
   };
 
   return (
-    <GridItem colSpan={3}>
+    <GridItem colSpan={{ base: 1, md: 2 }}>
       <Box p={4}
         borderWidth={1}
-        borderColor={useColorModeValue("gray.200", "darkBrand.200")}
+        borderColor={cardBorderColor}
         borderRadius="xl"
         boxShadow="sm"
-        bg={useColorModeValue("white", "darkBrand.100")}
+        bg={cardBg}
         mt={3}>
         <Text fontSize="lg" fontWeight="bold" mb={4} color="teal.500">
           Bank Details
@@ -94,12 +99,12 @@ const BankDetailsInput = ({
               borderRadius="xl"
               borderStyle="dashed"
               borderColor="teal.400"
-              bg={useColorModeValue("gray.50", "whiteAlpha.50")}
+              bg={dashedBg}
               textAlign="center"
               position="relative"
               mt={6}
             >
-              {values.bankAccounts.length === 0 ? (
+              {bankAccounts.length === 0 ? (
                 <Center flexDirection="column" py={12} color="gray.500">
                   <MdAccountBalance size={50} />
                   <Text fontSize="md" mt={3}>
@@ -130,7 +135,7 @@ const BankDetailsInput = ({
                     onChange={handlePrimaryChange}
                   >
                     <VStack spacing={6} align="stretch">
-                      {values.bankAccounts.map((bank, index) => (
+                      {bankAccounts.map((bank, index) => (
                         <Box
                           key={index}
                           borderWidth="1px"
@@ -295,7 +300,7 @@ const BankDetailsInput = ({
                         accountNumber: "",
                         ifscCode: "",
                         branch: "",
-                        primary: values.bankAccounts.length === 0,
+                        primary: bankAccounts.length === 0,
                       })
                     }
                   >

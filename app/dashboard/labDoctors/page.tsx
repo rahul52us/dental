@@ -183,9 +183,10 @@ const LabDoctorPage = observer(() => {
               color="white"
               fontSize={{ base: "16px", md: "lg" }}
               fontWeight="800"
-              textAlign={{ base: "left", md: "center" }}
-              py={3}
+              textAlign="left"
+              py={3.5}
               px={4}
+              pr={12}
               borderRadius={0}
               borderTopRadius={0}
               borderBottom="1px solid"

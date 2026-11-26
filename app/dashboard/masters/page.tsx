@@ -47,6 +47,7 @@ import { motion } from 'framer-motion';
 import { observer } from 'mobx-react-lite';
 import React, { useCallback, useEffect, useState } from 'react';
 import stores from '../../store/stores';
+import { CardListSkeleton } from '../../component/common/Loader/ContentSkeleton';
 
 type Option = { optionName: string; code: string };
 type MasterData = { category: string; options: Option[] };
@@ -70,6 +71,8 @@ const MasterDataForm: React.FC<Sidebar> = observer(({ showSidebar = true, handle
   const textMuted = useColorModeValue("gray.600", "gray.300");
   const textFaint = useColorModeValue("gray.500", "gray.400");
   const drawerBg = useColorModeValue("white", "gray.800");
+  const badgeColor = useColorModeValue("teal.800", "teal.200");
+  const editIconColor = useColorModeValue("blue.600", "blue.300");
 
   const { dashboardStore: { getMasterData, createOrUpdateMasterData } } = stores;
   const [categories, setCategories] = useState<string[]>([]);
@@ -81,6 +84,7 @@ const MasterDataForm: React.FC<Sidebar> = observer(({ showSidebar = true, handle
   const [editing, setEditing] = useState<Option | null>(null);
   const [errors, setErrors] = useState<{ category?: string; option?: string; code?: string }>({});
   const [loading, setLoading] = useState(false);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
   const { isOpen: isSidebarOpen, onToggle: toggleSidebar } = useDisclosure({ defaultIsOpen: true });
   const { isOpen: isAddCatOpen, onOpen: openAddCat, onClose: closeAddCat } = useDisclosure();
   const toast = useToast();
@@ -89,6 +93,7 @@ const MasterDataForm: React.FC<Sidebar> = observer(({ showSidebar = true, handle
   useEffect(() => {
     const fetchData = async () => {
       try {
+        setIsInitialLoading(true);
         const data: any = await getMasterData();
         const masters = data?.masters || [];
         setMasterData(masters);
@@ -104,6 +109,8 @@ const MasterDataForm: React.FC<Sidebar> = observer(({ showSidebar = true, handle
           status: 'error',
           duration: 3000,
         });
+      } finally {
+        setIsInitialLoading(false);
       }
     };
 
@@ -351,7 +358,7 @@ const MasterDataForm: React.FC<Sidebar> = observer(({ showSidebar = true, handle
                   onClick={openAddCat}
                   flexShrink={0}
                 >
-                  + Category
+                  Category
                 </Button>
               )}
             </HStack>
@@ -441,7 +448,7 @@ const MasterDataForm: React.FC<Sidebar> = observer(({ showSidebar = true, handle
                     flex={editing ? 2 : 1}
                     boxShadow="0 2px 8px rgba(13, 148, 136, 0.25)"
                   >
-                    {editing ? "Update Option" : "+ Add Option"}
+                    {editing ? "Update Option" : "Add Option"}
                   </Button>
                 )}
               </Flex>
@@ -453,7 +460,9 @@ const MasterDataForm: React.FC<Sidebar> = observer(({ showSidebar = true, handle
             Options in {selectedCategory} ({currentOptions.length})
           </Text>
 
-          {currentOptions.length === 0 ? (
+          {isInitialLoading ? (
+            <CardListSkeleton count={4} />
+          ) : currentOptions.length === 0 ? (
             <Flex
               direction="column"
               align="center"
@@ -491,7 +500,7 @@ const MasterDataForm: React.FC<Sidebar> = observer(({ showSidebar = true, handle
                   <HStack spacing={2.5} flex={1} minW={0}>
                     <Badge
                       bg="rgba(13, 148, 136, 0.12)"
-                      color={useColorModeValue("teal.800", "teal.200")}
+                      color={badgeColor}
                       border="1px solid"
                       borderColor="rgba(13, 148, 136, 0.25)"
                       borderRadius="lg"
@@ -514,7 +523,7 @@ const MasterDataForm: React.FC<Sidebar> = observer(({ showSidebar = true, handle
                         size="xs"
                         variant="ghost"
                         colorScheme="blue"
-                        color={useColorModeValue("blue.600", "blue.300")}
+                        color={editIconColor}
                         icon={<FiEdit2 fontSize="13px" />}
                         onClick={() => handleEditOption(opt)}
                         aria-label="Edit"

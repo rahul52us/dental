@@ -26,6 +26,8 @@ import { useTranslation } from "react-i18next";
 
 const LabPage = observer(() => {
   const isMobile = useBreakpointValue({ base: true, md: false }) ?? false;
+  const drawerBg = useColorModeValue("white", "darkBrand.50");
+  const drawerBodyBg = useColorModeValue("gray.50", "darkBrand.50");
   const [formLoading, setFormLoading] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
@@ -160,9 +162,9 @@ const LabPage = observer(() => {
           }
           autoFocus={false}
         >
-          <DrawerOverlay>
+          <DrawerOverlay bg="blackAlpha.700" backdropFilter="blur(4px)">
             <DrawerContent
-              bg={useColorModeValue("white", "darkBrand.50")}
+              bg={drawerBg}
               borderRadius={isMobile ? 0 : "lg"}
               borderTopRadius={0}
               boxShadow="xl"
@@ -172,23 +174,49 @@ const LabPage = observer(() => {
               width={{ base: "100%", md: "95%" }}
               overflow="hidden"
             >
-              <DrawerCloseButton color="white" zIndex={2} />
+              <DrawerCloseButton
+                color="white"
+                bg="whiteAlpha.200"
+                borderRadius="full"
+                top={3}
+                right={3}
+                _hover={{ bg: "whiteAlpha.350" }}
+                zIndex={2}
+              />
               <DrawerHeader
                 bgGradient="linear(135deg, #091E42 0%, var(--chakra-colors-custom-dark-primary, #0C4A6E) 50%, var(--chakra-colors-custom-light-primary, #0D9488) 100%)"
                 color="white"
                 borderRadius={0}
                 borderTopRadius={0}
-                fontSize="lg"
+                fontSize={{ base: "md", md: "lg" }}
                 fontWeight="bold"
-                textAlign="center"
+                textAlign="left"
+                pr={12}
               >
                 {isDrawerOpen?.type === "edit" ? t("labs.page.editLab") : t("labs.page.addLab")}
               </DrawerHeader>
-              <DrawerBody p={6} bg={useColorModeValue("gray.50", "darkBrand.50")}>
+              <DrawerBody p={{ base: 3, md: 6 }} pb={{ base: 8, md: 6 }} bg={drawerBodyBg} overflowY="auto">
                 <Form
                   initialData={
-                    isDrawerOpen?.type === "edit"
-                      ? { ...initialValues, ...isDrawerOpen?.data }
+                    isDrawerOpen?.type === "edit" && isDrawerOpen?.data
+                      ? {
+                          ...initialValues,
+                          ...isDrawerOpen.data,
+                          addresses: {
+                            ...initialValues.addresses,
+                            ...(isDrawerOpen.data.addresses || {}),
+                          },
+                          staffs:
+                            Array.isArray(isDrawerOpen.data.staffs) && isDrawerOpen.data.staffs.length > 0
+                              ? isDrawerOpen.data.staffs
+                              : initialValues.staffs,
+                          bankAccounts: Array.isArray(isDrawerOpen.data.bankAccounts)
+                            ? isDrawerOpen.data.bankAccounts
+                            : [],
+                          items: Array.isArray(isDrawerOpen.data.items)
+                            ? isDrawerOpen.data.items
+                            : initialValues.items,
+                        }
                       : initialValues
                   }
                   onSubmit={
@@ -196,7 +224,7 @@ const LabPage = observer(() => {
                       ? handleEditSubmit
                       : handleAddSubmit
                   }
-                  isOpen={isDrawerOpen}
+                  isOpen={isDrawerOpen.isOpen}
                   onClose={() =>
                     setIsDrawerOpen({ isOpen: false, type: "add", data: null })
                   }

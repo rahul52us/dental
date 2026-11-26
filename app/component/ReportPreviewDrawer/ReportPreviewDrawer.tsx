@@ -20,6 +20,7 @@ import {
 import { FiDownload } from "react-icons/fi";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
+import PdfPreviewFrame from "../common/PdfPreviewFrame";
 
 interface ReportPreviewDrawerProps {
   isOpen: boolean;
@@ -139,12 +140,9 @@ const ReportPreviewDrawer: React.FC<ReportPreviewDrawerProps> = ({
               flex="1"
               minH={{ base: "calc(100dvh - 160px)", md: "80vh" }}
             >
-              <iframe
+              <PdfPreviewFrame
                 title="Report PDF Preview"
-                src={`${blobUrl}#toolbar=1&navpanes=0&view=FitH`}
-                width="100%"
-                height="100%"
-                style={{ border: 'none' }}
+                url={blobUrl}
               />
             </Box>
           ) : (

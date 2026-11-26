@@ -47,20 +47,24 @@ const ItemOrderingInput = ({
   const cardBg = useColorModeValue("white", "gray.800");
   const tableHeadBg = useColorModeValue("gray.100", "gray.700");
   const rowHoverBg = useColorModeValue("gray.50", "gray.700");
+  const totalBoxBg = useColorModeValue("white", "whiteAlpha.100");
+  const totalBoxBorder = useColorModeValue("gray.200", "whiteAlpha.200");
+  const totalLabelColor = useColorModeValue("gray.600", "gray.300");
   const isMobile = useBreakpointValue({ base: true, md: false }) ?? false;
+  const itemsList = Array.isArray(values?.items) ? values.items : [];
 
   const calculateTotal = (qty: number | "", price: number | "") => {
     if (qty && price) return Number(qty) * Number(price);
     return "";
   };
 
-  const grandTotal = values.items.reduce(
+  const grandTotal = itemsList.reduce(
     (sum, item) => sum + (Number(item.total) || 0),
     0
   );
 
   return (
-    <GridItem colSpan={3}>
+    <GridItem colSpan={{ base: 1, md: 2 }}>
       <Box
         p={{ base: 3, md: 6 }}
         borderWidth={1}
@@ -81,7 +85,7 @@ const ItemOrderingInput = ({
                 /* MOBILE CARDS INTERFACE (< 768px)                               */
                 /* ============================================================== */
                 <VStack spacing={4} align="stretch">
-                  {values.items.map((item, index) => (
+                  {itemsList.map((item, index) => (
                     <Box
                       key={index}
                       p={3.5}
@@ -218,12 +222,12 @@ const ItemOrderingInput = ({
                         justify="space-between"
                         align="center"
                         p={2.5}
-                        bg={useColorModeValue("white", "whiteAlpha.100")}
+                        bg={totalBoxBg}
                         borderRadius="lg"
                         border="1px solid"
-                        borderColor={useColorModeValue("gray.200", "whiteAlpha.200")}
+                        borderColor={totalBoxBorder}
                       >
-                        <Text fontSize="xs" fontWeight="700" color={useColorModeValue("gray.600", "gray.300")}>
+                        <Text fontSize="xs" fontWeight="700" color={totalLabelColor}>
                           Total Amount:
                         </Text>
                         <Text fontSize="sm" fontWeight="800" color="teal.500">
@@ -251,7 +255,7 @@ const ItemOrderingInput = ({
                   </Thead>
 
                   <Tbody>
-                    {values.items.map((item, index) => (
+                    {itemsList.map((item, index) => (
                       <Tr key={index} _hover={{ bg: rowHoverBg }}>
                         <Td w={350}>
                           <CustomInput

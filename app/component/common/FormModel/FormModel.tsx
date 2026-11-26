@@ -51,9 +51,9 @@ const FormModel = observer(({
         w={isCompactModal ? { base: "calc(100vw - 32px)", sm: "440px" } : (isMobile ? "100vw" : undefined)}
         maxW={isCompactModal ? "440px" : (isMobile ? "100vw" : undefined)}
         h={isCompactModal ? "auto" : (isMobile ? (mobileFullScreen ? "100dvh" : undefined) : undefined)}
-        maxH={isCompactModal ? "90dvh" : (isMobile ? (mobileFullScreen ? "100dvh" : "92dvh") : undefined)}
-        m={isCompactModal ? "auto" : (isMobile ? 0 : undefined)}
-        position={isCompactModal ? "relative" : (isMobile ? "fixed" : undefined)}
+        maxH={isCompactModal ? "90dvh" : (isMobile ? (mobileFullScreen ? "100dvh" : "92dvh") : "90vh")}
+        m={isCompactModal ? "auto" : (isMobile ? 0 : "auto")}
+        position={isCompactModal ? "relative" : (isMobile ? "fixed" : "relative")}
         bottom={isCompactModal ? undefined : (isMobile ? 0 : undefined)}
         left={isCompactModal ? undefined : (isMobile ? 0 : undefined)}
         right={isCompactModal ? undefined : (isMobile ? 0 : undefined)}
@@ -61,8 +61,8 @@ const FormModel = observer(({
         borderRadius={isCompactModal ? { base: "20px", md: "xl" } : (isMobile ? 0 : "xl")}
         overflow="hidden"
         boxShadow="2xl"
-        display={isMobile && !isCompactModal ? "flex" : undefined}
-        flexDirection={isMobile && !isCompactModal ? "column" : undefined}
+        display="flex"
+        flexDirection="column"
         bg={useColorModeValue("white", "darkBrand.50")}
         sx={
           isMobile && !isCompactModal
@@ -117,10 +117,10 @@ const FormModel = observer(({
           </Flex>
         )}
         <ModalBody
-          p={isMobile ? 4 : 4}
-          flex={isMobile ? 1 : undefined}
-          minH={isMobile ? 0 : undefined}
-          overflowY={isMobile ? "auto" : undefined}
+          p={{ base: 4, md: 5 }}
+          flex={1}
+          minH={0}
+          overflowY="auto"
           overscrollBehaviorY="contain"
         >
           {children}

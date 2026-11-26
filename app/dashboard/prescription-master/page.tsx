@@ -43,6 +43,7 @@ import {
 } from '@chakra-ui/react';
 import { observer } from 'mobx-react-lite';
 import React, { useEffect, useState, useMemo } from 'react';
+import { CardListSkeleton } from '../../component/common/Loader/ContentSkeleton';
 import {
   FiPlus,
   FiEdit2,
@@ -433,10 +434,7 @@ const PrescriptionMaster = observer(() => {
 
           {/* 3. Native Drug Cards List */}
           {prescriptionStore.prescriptionsLoading ? (
-            <Flex minH="200px" align="center" justify="center" direction="column" gap={3}>
-              <Spinner size="lg" color="teal.500" thickness="3px" />
-              <Text fontSize="13px" color={textFaint}>Loading drug library...</Text>
-            </Flex>
+            <CardListSkeleton count={5} />
           ) : filteredPrescriptions.length === 0 ? (
             <Flex
               direction="column"

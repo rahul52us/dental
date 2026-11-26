@@ -32,6 +32,9 @@ const Form = ({
 }: any) => {
   const [formData, setFormData] = useState<any>(initialData);
   const { t } = useTranslation();
+  const headingColor = useColorModeValue("gray.800", "white");
+  const cardBorderColor = useColorModeValue("gray.200", "darkBrand.200");
+  const cardBg = useColorModeValue("white", "darkBrand.100");
 
   useEffect(() => {
     if (initialData) {
@@ -68,8 +71,8 @@ const Form = ({
                 alignItems="center"
               >
                 {/* Section 1: Personal Info */}
-                <GridItem colSpan={2}>
-                  <Text fontSize="lg" fontWeight="semibold" mb={4} color={useColorModeValue("gray.800", "white")}>
+                <GridItem colSpan={{ base: 1, md: 2 }}>
+                  <Text fontSize="lg" fontWeight="semibold" mb={4} color={headingColor}>
                     {t("labs.form.labInformation")}
                   </Text>
 
@@ -80,10 +83,10 @@ const Form = ({
                       gap={5}
                       p={4}
                       borderWidth={1}
-                      borderColor={useColorModeValue("gray.200", "darkBrand.200")}
+                      borderColor={cardBorderColor}
                       borderRadius="xl"
                       boxShadow="sm"
-                      bg={useColorModeValue("white", "darkBrand.100")}
+                      bg={cardBg}
                       mt={3}
                     >
                       <CustomInput
@@ -109,7 +112,7 @@ const Form = ({
                     values={values}
                   />
                 </GridItem>
-                {!initialData.name && <ItemOrderingInput
+                {!initialData?.name && <ItemOrderingInput
                   errors={errors}
                   setFieldValue={setFieldValue}
                   values={values}

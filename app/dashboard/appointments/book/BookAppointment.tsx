@@ -11,6 +11,8 @@ import AddAppointmentForm from "../component/AddForm";
 import EditAppointmentForm from "../component/EditForm";
 import { SLOT_DURATION } from "../../daily-report/utils/constant";
 import CustomDrawer from "../../../component/common/Drawer/CustomDrawer";
+import PdfPreviewFrame from "../../../component/common/PdfPreviewFrame";
+import { downloadBlobOrBase64 } from "../../../config/utils/fileDownload";
 import { FiDownload } from "react-icons/fi";
 import { RiCalendarScheduleLine } from "react-icons/ri";
 import { useTranslation } from "react-i18next";
@@ -700,16 +702,22 @@ const BookAppointmentPage = observer(() => {
                 title="Preview Schedule"
             >
                 <Flex direction="column" h="full" p={1}>
-                    <Box flex="1" bg="gray.100" p={0} borderRadius="md" overflow="hidden">
-                        <iframe src={`${pdfPreview.url}#toolbar=1&navpanes=0`} style={{ width: '100%', height: '80vh', border: 'none', borderRadius: '8px', display: 'block' }} title="Schedule Preview" />
+                    <Box flex="1" bg="gray.100" p={0} borderRadius="md" overflow="hidden" minH={{ base: "calc(100dvh - 160px)", md: "80vh" }}>
+                        <PdfPreviewFrame url={pdfPreview.url} title="Schedule Preview" />
                     </Box>
                     <Flex justify="flex-end" pt={4} gap={3}>
                         <Button variant="ghost" onClick={() => setPdfPreview({ ...pdfPreview, isOpen: false })}>
                             Close
                         </Button>
-                        <Button colorScheme="brand" onClick={() => {
+                        <Button colorScheme="brand" onClick={async () => {
                             if (pdfPreview.doc) {
-                                pdfPreview.doc.save(`Dental_Schedule_${pdfPreview.formattedDate}.pdf`);
+                                const blob = pdfPreview.doc.output("blob");
+                                await downloadBlobOrBase64({
+                                    blob,
+                                    fileName: `Dental_Schedule_${pdfPreview.formattedDate}.pdf`,
+                                    mimeType: "application/pdf",
+                                    openAfterSave: true,
+                                });
                             }
                         }}>
                             Download PDF

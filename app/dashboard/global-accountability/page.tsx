@@ -68,6 +68,7 @@ import {
   FiArrowUpRight,
   FiTrash2,
   FiX,
+  FiDownload,
 } from "react-icons/fi";
 import React, { useState, useEffect, useCallback } from "react";
 import { observer } from "mobx-react-lite";
@@ -2040,7 +2041,7 @@ const GlobalAccountabilityPage = observer(() => {
                         </HStack>
                       </VStack>
                       <Button
-                        size="xs" colorScheme="blue" leftIcon={downloadingRecordId === selectedRecord?._id ? undefined : <FiEye />}
+                        size="xs" colorScheme="blue" leftIcon={downloadingRecordId === selectedRecord?._id ? undefined : <FiDownload />}
                         isLoading={downloadingRecordId === selectedRecord?._id}
                         onClick={async () => {
                           try {
@@ -2078,20 +2079,21 @@ const GlobalAccountabilityPage = observer(() => {
                   </VStack>
                 </Box>
                 {historyData.map((h: any, i: number) => (
-                  <HStack key={i} justify="space-between" p={4} bg="gray.50" borderRadius="2xl" border="1px solid" borderColor="gray.100">
-                    <VStack align="start" spacing={0}>
-                      <Text fontWeight="800" color="gray.700">Payment Entry {historyData.length - i}</Text>
+                  <HStack key={i} justify="space-between" align="center" p={3.5} bg="gray.50" borderRadius="2xl" border="1px solid" borderColor="gray.100" gap={2}>
+                    <VStack align="start" spacing={0.5} minW={0} flex={1}>
+                      <Text fontWeight="800" color="gray.700" fontSize="sm" whiteSpace="nowrap">Payment Entry {historyData.length - i}</Text>
                       <Text fontSize="xs" color="gray.400">{new Date(h.date).toLocaleDateString('en-IN')} {new Date(h.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</Text>
                     </VStack>
-                    <HStack>
+                    <HStack spacing={2} align="center" flexShrink={0}>
                       <VStack align="end" spacing={0}>
-                        <Text fontWeight="1000" color="green.700" fontSize="lg">₹{h.amount.toLocaleString()}</Text>
+                        <Text fontWeight="1000" color="green.700" fontSize="md">₹{h.amount.toLocaleString()}</Text>
                         <Badge size="sm" colorScheme={h.paymentMethod === 'Cash' ? 'green' : 'blue'} variant="solid" fontSize="9px" borderRadius="lg" px={2}>
                           {(h.paymentMethod || "CASH").toUpperCase()}
                         </Badge>
                       </VStack>
+                      <HStack spacing={1} align="center" flexShrink={0}>
                       {stores.auth.hasPermission('accountability', 'download') && (
-                        <IconButton aria-label="View Entry Receipt" icon={downloadingPaymentId === `${selectedRecord?._id}-${i}` ? <Spinner size="xs" /> : <FiEye />} size="sm" colorScheme="green" variant="ghost" borderRadius="full" isDisabled={downloadingPaymentId !== null}
+                        <IconButton aria-label="View Entry Receipt" icon={downloadingPaymentId === `${selectedRecord?._id}-${i}` ? <Spinner size="xs" /> : <FiEye />} size="sm" colorScheme="green" variant="ghost" borderRadius="lg" isDisabled={downloadingPaymentId !== null}
                           onClick={async () => {
                             try {
                               setDownloadingPaymentId(`${selectedRecord._id}-${h._id}`);
@@ -2109,14 +2111,14 @@ const GlobalAccountabilityPage = observer(() => {
                       )}
                       {stores.auth.hasPermission('accountability', 'edit') && (new Date(h.date).toLocaleDateString("en-GB") === new Date().toLocaleDateString("en-GB") || stores.auth.user?.role?.toLowerCase() === 'superadmin' || stores.auth.user?.role?.toLowerCase() === 'admin') && h.paymentMethod !== 'Transferred to Wallet' && (
                         <>
-                          <IconButton aria-label="Edit Amount" icon={<FiEdit2 />} size="sm" colorScheme="orange" variant="ghost" borderRadius="full"
+                          <IconButton aria-label="Edit Amount" icon={<FiEdit2 />} size="sm" colorScheme="orange" variant="ghost" borderRadius="lg"
                             onClick={() => {
                               setEditingPaymentIndex(i);
                               setEditAmount(String(h.amount));
                               setIsEditAmountOpen(true);
                             }}
                           />
-                          <IconButton aria-label="Delete Payment" icon={<FiTrash2 />} size="sm" colorScheme="red" variant="ghost" borderRadius="full"
+                          <IconButton aria-label="Delete Payment" icon={<FiTrash2 />} size="sm" colorScheme="red" variant="ghost" borderRadius="lg"
                             onClick={() => {
                               setPaymentToDelete({ payment: h, index: i });
                               setDeleteConfirmText("");
@@ -2125,6 +2127,7 @@ const GlobalAccountabilityPage = observer(() => {
                           />
                         </>
                       )}
+                      </HStack>
                     </HStack>
                   </HStack>
                 ))}

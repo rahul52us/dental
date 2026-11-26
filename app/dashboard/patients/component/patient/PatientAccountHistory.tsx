@@ -1853,7 +1853,7 @@ const PatientAccountHistory = observer(({ patientDetails }: any) => {
                       <Button
                         size="xs"
                         colorScheme="blue"
-                        leftIcon={downloadingRecordId === selectedRecord?._id ? undefined : <FiEye />}
+                        leftIcon={downloadingRecordId === selectedRecord?._id ? undefined : <FiDownload />}
                         isLoading={downloadingRecordId === selectedRecord?._id}
                         onClick={async () => {
                           try {
@@ -1889,10 +1889,10 @@ const PatientAccountHistory = observer(({ patientDetails }: any) => {
                 <VStack align="stretch" spacing={3}>
                   <Text fontSize="xs" fontWeight="bold" color="gray.400" letterSpacing="0.1em">PAYMENT TIMELINE</Text>
                   {historyData.map((h: any, i: number) => (
-                    <HStack key={i} justify="space-between" p={4} bg="gray.50" borderRadius="2xl" border="1px solid" borderColor="gray.100">
-                      <VStack align="start" spacing={0}>
-                        <HStack spacing={2}>
-                          <Text fontWeight="800" color="gray.700">Payment Entry {historyData.length - i}</Text>
+                    <HStack key={i} justify="space-between" align="center" p={3.5} bg="gray.50" borderRadius="2xl" border="1px solid" borderColor="gray.100" gap={2}>
+                      <VStack align="start" spacing={0.5} minW={0} flex={1}>
+                        <HStack spacing={2} flexWrap="wrap">
+                          <Text fontWeight="800" color="gray.700" fontSize="sm" whiteSpace="nowrap">Payment Entry {historyData.length - i}</Text>
                           {h.receiptNumber && (
                             <Badge colorScheme="blue" variant="subtle" fontSize="9px" borderRadius="md">
                               {h.receiptNumber}
@@ -1901,9 +1901,9 @@ const PatientAccountHistory = observer(({ patientDetails }: any) => {
                         </HStack>
                         <Text fontSize="xs" color="gray.400">{moment(h.date).format("DD MMM YYYY, hh:mm A")}</Text>
                       </VStack>
-                      <HStack>
+                      <HStack spacing={2} align="center" flexShrink={0}>
                         <VStack align="end" spacing={0}>
-                          <Text fontWeight="1000" color="green.700" fontSize="lg">₹{h.amount.toLocaleString()}</Text>
+                          <Text fontWeight="1000" color="green.700" fontSize="md">₹{h.amount.toLocaleString()}</Text>
                           <Badge
                             size="sm"
                             colorScheme={
@@ -1920,6 +1920,7 @@ const PatientAccountHistory = observer(({ patientDetails }: any) => {
                             {(h.paymentMethod || "CASH").toUpperCase()}
                           </Badge>
                         </VStack>
+                        <HStack spacing={1} align="center" flexShrink={0}>
                         {stores.auth.hasPermission('accountability', 'download') && (
                           <IconButton
                             aria-label="View Entry Receipt"
@@ -1927,7 +1928,7 @@ const PatientAccountHistory = observer(({ patientDetails }: any) => {
                             size="sm"
                             colorScheme="green"
                             variant="ghost"
-                            borderRadius="full"
+                            borderRadius="lg"
                             isDisabled={downloadingPaymentId !== null}
                             onClick={async () => {
                               try {
@@ -1952,7 +1953,7 @@ const PatientAccountHistory = observer(({ patientDetails }: any) => {
                               size="sm"
                               colorScheme="orange"
                               variant="ghost"
-                              borderRadius="full"
+                              borderRadius="lg"
                               onClick={() => {
                                 setEditingPaymentIndex(i);
                                 setEditAmount(String(h.amount));
@@ -1965,7 +1966,7 @@ const PatientAccountHistory = observer(({ patientDetails }: any) => {
                               size="sm"
                               colorScheme="red"
                               variant="ghost"
-                              borderRadius="full"
+                              borderRadius="lg"
                               onClick={() => {
                                 setPaymentToDelete({ payment: h, index: i });
                                 setDeleteConfirmText("");
@@ -1974,6 +1975,7 @@ const PatientAccountHistory = observer(({ patientDetails }: any) => {
                             />
                           </>
                         )}
+                        </HStack>
                       </HStack>
                     </HStack>
                   ))}
