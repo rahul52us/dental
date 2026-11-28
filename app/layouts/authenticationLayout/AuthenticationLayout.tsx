@@ -12,6 +12,7 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { FaTooth } from "react-icons/fa";
 import {
   RiHeartPulseLine,
@@ -56,6 +57,9 @@ const TRUST_POINTS = [
   { icon: RiHeartPulseLine, label: "Care focused" },
 ];
 
+const MotionBox = motion(Box);
+const MotionFlex = motion(Flex);
+
 const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const slide = SHOWCASE_SLIDES[currentSlide];
@@ -76,7 +80,7 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
       w="100%"
       align="center"
       justify="center"
-      bg={{ base: "#F4F8F8", md: "#0D2428" }}
+      bg={{ base: "#FFFFFF", md: "#0B1F2A" }}
       p={{ base: 0, md: 6, lg: 10 }}
       overflow="hidden"
       position="relative"
@@ -87,8 +91,8 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
         w="500px"
         h="500px"
         rounded="full"
-        bg="#1A7470"
-        opacity={0.22}
+        bg="#0D9488"
+        opacity={0.18}
         filter="blur(130px)"
         top="-230px"
         left="-140px"
@@ -100,8 +104,8 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
         w="520px"
         h="520px"
         rounded="full"
-        bg="#2779A0"
-        opacity={0.2}
+        bg="#164E63"
+        opacity={0.22}
         filter="blur(140px)"
         bottom="-280px"
         right="-160px"
@@ -110,53 +114,207 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
 
       <Flex
         w="100%"
-        maxW="1240px"
-        h={{ base: "100%", md: "min(790px, calc(100dvh - 48px))" }}
+        maxW="1200px"
+        h={{ base: "100%", md: "min(760px, calc(100dvh - 48px))" }}
         minH={0}
         maxH="100%"
         direction={{ base: "column", md: "row" }}
-        bg="white"
-        rounded={{ base: 0, md: "30px" }}
+        bg={{ base: "#FFFFFF", md: "white" }}
+        rounded={{ base: 0, md: "28px" }}
         overflow="hidden"
         position="relative"
         boxShadow={{
           base: "none",
-          md: "0 32px 90px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255,255,255,0.12)",
+          md: "0 32px 80px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255,255,255,0.1)",
         }}
       >
+        {/* Mobile Tooth-Shaped Header with Custom Cut-Out Effect */}
         <Box
-          w={{ base: "100%", md: "54%" }}
-          h={{
-            base: "clamp(165px, 24dvh, 195px)",
-            sm: "clamp(175px, 25dvh, 210px)",
-            md: "auto",
-          }}
+          display={{ base: "block", md: "none" }}
+          w="100%"
+          h="clamp(168px, 23.5dvh, 215px)"
+          flexShrink={0}
+          position="relative"
+          overflow="hidden"
+          bgGradient="linear(145deg, #071923 0%, #0D3B49 48%, #0E6D6E 82%, #14B8A6 100%)"
+        >
+          {/* Ambient Enamel Glow Orbs */}
+          <MotionBox
+            position="absolute"
+            w="220px"
+            h="220px"
+            rounded="full"
+            bg="radial-gradient(circle, rgba(94, 234, 212, 0.22) 0%, transparent 70%)"
+            top="-70px"
+            right="-50px"
+            pointerEvents="none"
+            animate={{ scale: [1, 1.08, 1], opacity: [0.7, 1, 0.7] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <MotionBox
+            position="absolute"
+            w="180px"
+            h="180px"
+            rounded="full"
+            bg="radial-gradient(circle, rgba(20, 184, 166, 0.2) 0%, transparent 70%)"
+            bottom="10px"
+            left="-40px"
+            pointerEvents="none"
+            animate={{ scale: [1, 1.1, 1], opacity: [0.6, 0.9, 0.6] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          />
+
+          {/* Subtle Decorative Tooth Crown Silhouette in Header */}
+          <Box
+            position="absolute"
+            top="14px"
+            right="-18px"
+            opacity={0.07}
+            transform="rotate(14deg)"
+            pointerEvents="none"
+          >
+            <FaTooth size={120} color="#99F6E4" />
+          </Box>
+
+          {/* Header Content */}
+          <Flex
+            position="relative"
+            zIndex={2}
+            h="100%"
+            direction="column"
+            align="center"
+            justify="center"
+            pt="max(10px, env(safe-area-inset-top, 10px))"
+            pb="34px"
+            px={5}
+          >
+            <MotionFlex
+              initial={{ opacity: 0, y: -10, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              direction="column"
+              align="center"
+            >
+              {/* Floating Tooth Emblem */}
+              <MotionBox
+                animate={{ y: [0, -4, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                mb={2}
+              >
+                <Flex
+                  w="46px"
+                  h="46px"
+                  rounded="16px"
+                  align="center"
+                  justify="center"
+                  color="white"
+                  bg="rgba(255, 255, 255, 0.14)"
+                  border="1.5px solid rgba(153, 246, 228, 0.38)"
+                  backdropFilter="blur(12px)"
+                  boxShadow="0 10px 28px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28)"
+                >
+                  <FaTooth size={20} color="#99F6E4" />
+                </Flex>
+              </MotionBox>
+
+              <HStack spacing={2} align="center">
+                <Text
+                  color="white"
+                  fontSize="19px"
+                  fontWeight="800"
+                  letterSpacing="-0.4px"
+                  lineHeight="1.1"
+                >
+                  DentalCare
+                </Text>
+                <Badge
+                  bg="rgba(94, 234, 212, 0.2)"
+                  color="#99F6E4"
+                  border="1px solid rgba(94, 234, 212, 0.4)"
+                  rounded="full"
+                  px={2}
+                  py={0.5}
+                  fontSize="9px"
+                  fontWeight="800"
+                  letterSpacing="0.6px"
+                >
+                  PRO
+                </Badge>
+              </HStack>
+
+              <Text
+                color="whiteAlpha.800"
+                fontSize="10px"
+                fontWeight="600"
+                letterSpacing="1.4px"
+                textTransform="uppercase"
+                mt={0.5}
+              >
+                Clinical Suite
+              </Text>
+            </MotionFlex>
+          </Flex>
+
+          {/* Custom Tooth-Inspired Layered Cut-Out SVG */}
+          <Box
+            position="absolute"
+            bottom="-1px"
+            left={0}
+            right={0}
+            w="100%"
+            h="48px"
+            zIndex={3}
+            pointerEvents="none"
+          >
+            <svg
+              viewBox="0 0 400 72"
+              preserveAspectRatio="none"
+              style={{ width: "100%", height: "100%", display: "block" }}
+            >
+              {/* Soft Translucent Enamel Layer */}
+              <path
+                d="M0,72 L0,30 C42,60 92,62 132,36 C158,19 178,8 200,8 C222,8 242,19 268,36 C308,62 358,60 400,30 L400,72 Z"
+                fill="rgba(94, 234, 212, 0.24)"
+              />
+              {/* Main Foreground Cut-Out Matching Open Form Canvas */}
+              <path
+                d="M0,72 L0,36 C38,66 88,68 128,42 C156,24 178,14 200,14 C222,14 244,24 272,42 C312,68 362,66 400,36 L400,72 Z"
+                fill="#FFFFFF"
+              />
+            </svg>
+          </Box>
+        </Box>
+
+        {/* Desktop Left Showcase Panel */}
+        <Box
+          display={{ base: "none", md: "block" }}
+          w={{ md: "50%" }}
           minH={{ md: "100%" }}
           flexShrink={0}
           position="relative"
           overflow="hidden"
-          bg="#06282D"
+          bg="#0B1F2A"
         >
-          {/* Base Modern Healthcare Gradient */}
+          {/* Refined Navy-to-Teal Healthcare Gradient */}
           <Box
             position="absolute"
             inset={0}
-            bgGradient="linear(145deg, #06282D 0%, #0D4E55 45%, #147B78 80%, #1FB2A6 100%)"
+            bgGradient="linear(150deg, #0B1F2A 0%, #0F3847 48%, #0E6467 84%, #0D9488 100%)"
           />
 
-          {/* Ambient Lighting Rings */}
+          {/* Subtle Ambient Accent */}
           <Box
             position="absolute"
-            w={{ base: "260px", md: "460px" }}
-            h={{ base: "260px", md: "460px" }}
+            w="440px"
+            h="440px"
             rounded="full"
-            bg="radial-gradient(circle, rgba(94, 234, 212, 0.15) 0%, transparent 70%)"
-            top={{ base: "-40px", md: "60px" }}
-            right={{ base: "-60px", md: "-80px" }}
+            bg="radial-gradient(circle, rgba(45, 212, 191, 0.14) 0%, transparent 70%)"
+            top="40px"
+            right="-90px"
             pointerEvents="none"
           />
 
-          {/* Photography Slides with smooth blend */}
+          {/* Photography Slides with subtle blend */}
           {SHOWCASE_SLIDES.map((item, index) => (
             <Box
               key={item.tag}
@@ -174,7 +332,7 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
                 h="100%"
                 objectFit="cover"
                 objectPosition="center"
-                opacity={0.35}
+                opacity={0.22}
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}
@@ -182,11 +340,11 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
             </Box>
           ))}
 
-          {/* Cinematic Vignette Gradient for Crystal Clear Text Readability */}
+          {/* Clean Vignette Gradient */}
           <Box
             position="absolute"
             inset={0}
-            bgGradient="linear(to-b, rgba(6, 40, 45, 0.42) 0%, rgba(6, 40, 45, 0.12) 40%, rgba(6, 40, 45, 0.82) 100%)"
+            bgGradient="linear(to-b, rgba(11, 31, 42, 0.35) 0%, rgba(11, 31, 42, 0.18) 45%, rgba(11, 31, 42, 0.78) 100%)"
           />
 
           {/* Content Layer */}
@@ -195,55 +353,54 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
             inset={0}
             direction="column"
             justify="space-between"
-            p={{ base: 3.5, sm: 4, md: 10, lg: 12 }}
-            pt={{ base: "max(10px, env(safe-area-inset-top, 10px))", sm: 3.5, md: 10 }}
-            pb={{ base: 5, sm: 6, md: 10 }}
+            px={{ md: 10, lg: 12 }}
+            py={10}
           >
-            {/* Top Navigation Bar */}
+            {/* Top Branding Bar */}
             <Flex justify="space-between" align="center">
-              <HStack spacing={2.5}>
+              <HStack spacing={3}>
                 <Flex
-                  w={{ base: "34px", md: "42px" }}
-                  h={{ base: "34px", md: "42px" }}
+                  w="42px"
+                  h="42px"
                   rounded="12px"
                   align="center"
                   justify="center"
                   color="white"
-                  bg="rgba(255,255,255,0.18)"
-                  border="1px solid rgba(255,255,255,0.28)"
+                  bg="rgba(255, 255, 255, 0.14)"
+                  border="1px solid rgba(255, 255, 255, 0.22)"
                   backdropFilter="blur(10px)"
-                  boxShadow="0 2px 10px rgba(0,0,0,0.12)"
                 >
-                  <FaTooth size={18} />
+                  <FaTooth size={17} />
                 </Flex>
                 <VStack spacing={0} align="start">
                   <HStack spacing={1.5}>
                     <Text
                       color="white"
-                      fontSize={{ base: "sm", md: "md" }}
-                      fontWeight="800"
+                      fontSize="17px"
+                      fontWeight="700"
                       letterSpacing="-0.3px"
                     >
                       DentalCare
                     </Text>
                     <Badge
-                      bg="#99F6E4"
-                      color="#0F766E"
+                      bg="rgba(94, 234, 212, 0.2)"
+                      color="#99F6E4"
+                      border="1px solid rgba(94, 234, 212, 0.35)"
                       rounded="full"
-                      px={1.5}
-                      py={0.2}
+                      px={2}
+                      py={0.5}
                       fontSize="9px"
-                      fontWeight="900"
-                      letterSpacing="0.5px"
+                      fontWeight="800"
+                      letterSpacing="0.6px"
                     >
                       PRO
                     </Badge>
                   </HStack>
                   <Text
-                    color="whiteAlpha.800"
-                    fontSize="9px"
-                    fontWeight="700"
-                    letterSpacing="1px"
+                    color="whiteAlpha.700"
+                    fontSize="10px"
+                    fontWeight="600"
+                    letterSpacing="0.8px"
                     textTransform="uppercase"
                   >
                     Clinical Suite
@@ -251,14 +408,13 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
                 </VStack>
               </HStack>
 
-              {/* Status Pill - Strictly No-Wrap */}
               <HStack
                 spacing={1.5}
                 rounded="full"
-                px={2.5}
+                px={3}
                 py={1}
-                bg="rgba(255, 255, 255, 0.16)"
-                border="1px solid rgba(255, 255, 255, 0.24)"
+                bg="rgba(255, 255, 255, 0.12)"
+                border="1px solid rgba(255, 255, 255, 0.2)"
                 backdropFilter="blur(10px)"
                 whiteSpace="nowrap"
                 flexShrink={0}
@@ -272,33 +428,33 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
                 />
                 <Text
                   color="white"
-                  fontSize="9.5px"
+                  fontSize="10px"
                   fontWeight="700"
-                  letterSpacing="0.4px"
+                  letterSpacing="0.5px"
                 >
                   CLINIC PORTAL
                 </Text>
               </HStack>
             </Flex>
 
-            {/* Headline and Carousel Section */}
-            <Box maxW={{ md: "520px" }}>
+            {/* Headline Section */}
+            <Box maxW="480px">
               <HStack
-                display={{ base: "none", md: "inline-flex" }}
+                display="inline-flex"
                 spacing={1.5}
-                mb={{ base: 2, md: 4 }}
-                px={2.5}
+                mb={4}
+                px={3}
                 py={1.5}
                 rounded="full"
-                bg="rgba(255,255,255,0.13)"
-                border="1px solid rgba(255,255,255,0.2)"
+                bg="rgba(255,255,255,0.12)"
+                border="1px solid rgba(255,255,255,0.18)"
               >
-                <Icon as={RiSparklingFill} color="#A7F3D0" boxSize={3.5} />
+                <Icon as={RiSparklingFill} color="#99F6E4" boxSize={3.5} />
                 <Text
                   color="white"
-                  fontSize="9px"
-                  fontWeight="800"
-                  letterSpacing="1.1px"
+                  fontSize="9.5px"
+                  fontWeight="700"
+                  letterSpacing="1px"
                 >
                   {slide.tag}
                 </Text>
@@ -306,30 +462,28 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
 
               <Text
                 color="white"
-                fontSize={{ base: "18px", sm: "21px", md: "40px", lg: "46px" }}
-                fontWeight="800"
-                letterSpacing={{ base: "-0.5px", md: "-1.5px" }}
-                lineHeight={{ base: 1.15, md: 1.05 }}
+                fontSize={{ md: "38px", lg: "42px" }}
+                fontWeight="700"
+                letterSpacing="-1.2px"
+                lineHeight={1.08}
               >
                 {slide.headline}{" "}
-                <Text as="span" color="#5EEAD4" textShadow="0 2px 10px rgba(94, 234, 212, 0.3)">
+                <Text as="span" color="#5EEAD4">
                   {slide.accent}
                 </Text>
               </Text>
 
               <Text
-                display={{ base: "none", md: "block" }}
                 color="whiteAlpha.800"
                 fontSize="sm"
-                lineHeight="1.8"
+                lineHeight="1.75"
                 mt={4}
-                maxW="440px"
+                maxW="420px"
               >
                 {slide.description}
               </Text>
 
-              {/* Carousel Indicators with Bottom Clearance */}
-              <HStack spacing={1.5} mt={{ base: 1.5, md: 6 }} pb={{ base: 1.5, md: 0 }}>
+              <HStack spacing={1.5} mt={6}>
                 {SHOWCASE_SLIDES.map((item, index) => (
                   <Button
                     key={item.tag}
@@ -342,7 +496,6 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
                     p={0}
                     rounded="full"
                     bg={currentSlide === index ? "#5EEAD4" : "whiteAlpha.500"}
-                    boxShadow={currentSlide === index ? "0 0 8px rgba(94, 234, 212, 0.6)" : "none"}
                     _hover={{ bg: "#5EEAD4" }}
                     _active={{ transform: "none" }}
                     transition="all 250ms ease"
@@ -351,15 +504,14 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
               </HStack>
 
               <HStack
-                display={{ base: "none", md: "flex" }}
                 spacing={5}
                 mt={8}
                 pt={5}
-                borderTop="1px solid rgba(255,255,255,0.2)"
+                borderTop="1px solid rgba(255,255,255,0.16)"
               >
                 {TRUST_POINTS.map(({ icon, label }) => (
                   <HStack key={label} spacing={2}>
-                    <Icon as={icon} color="#A7F3D0" boxSize={4} />
+                    <Icon as={icon} color="#99F6E4" boxSize={4} />
                     <Text color="whiteAlpha.900" fontSize="xs" fontWeight="600">
                       {label}
                     </Text>
@@ -370,24 +522,26 @@ const AuthenticationLayout = ({ children }: { children: React.ReactNode }) => {
           </Flex>
         </Box>
 
+        {/* Form Area: Open, Full-Bleed Canvas on Mobile, Clean Panel on Desktop */}
         <Flex
           flex="1"
           direction="column"
-          justify={{ base: "space-between", md: "center" }}
+          justify={{ base: "flex-start", md: "center" }}
           align="center"
           minH={0}
-          overflow={{ base: "hidden", md: "auto" }}
-          px={{ base: 4, sm: 7, md: 9, lg: 12 }}
-          pt={{ base: 3.5, sm: 4.5, md: 10 }}
-          pb={{ base: "calc(10px + env(safe-area-inset-bottom, 0px))", md: 10 }}
-          bg={{ base: "#FAFCFC", md: "white" }}
-          roundedTop={{ base: "24px", md: 0 }}
-          mt={{ base: "-16px", md: 0 }}
+          overflow="hidden"
+          px={{ base: 6, sm: 8, md: 10, lg: 12 }}
+          pt={{ base: 2, sm: 3, md: 10 }}
+          pb={{ base: "max(18px, env(safe-area-inset-bottom, 18px))", md: 10 }}
+          bg="white"
           position="relative"
           zIndex={2}
-          boxShadow={{ base: "0 -8px 24px rgba(0, 0, 0, 0.08)", md: "none" }}
         >
-          <Box w="100%" maxW="410px" h={{ base: "100%", md: "auto" }}>
+          <Box
+            w="100%"
+            maxW={{ base: "420px", md: "400px" }}
+            h={{ base: "100%", md: "auto" }}
+          >
             {children}
           </Box>
         </Flex>

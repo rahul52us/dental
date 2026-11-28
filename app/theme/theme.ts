@@ -45,6 +45,9 @@ const styles = {
       fontFamily: "Montserrat, sans-serif",
       color: props.colorMode === "dark" ? "#F8FAFC" : "#0F172A", // Dynamic text color
     },
+    ".chakra-modal__content": {
+      borderRadius: "0 !important",
+    },
   }),
 };
 
