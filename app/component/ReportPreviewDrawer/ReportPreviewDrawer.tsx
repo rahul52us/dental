@@ -77,7 +77,7 @@ const ReportPreviewDrawer: React.FC<ReportPreviewDrawerProps> = ({
   return (
     <Drawer isOpen={isOpen} onClose={onClose} size="full" placement="right">
       <DrawerOverlay backdropFilter="blur(4px)" />
-      <DrawerContent maxW="85%">
+      <DrawerContent maxW={{ base: "100%", md: "85%" }}>
         <DrawerHeader bg="blue.600" color="white" borderBottomWidth="1px" py={4}>
           <HStack justify="space-between">
             <Text>{title}</Text>
@@ -85,27 +85,67 @@ const ReportPreviewDrawer: React.FC<ReportPreviewDrawerProps> = ({
         </DrawerHeader>
         <DrawerCloseButton color="white" mt={2} />
 
-        <DrawerBody p={8} display="flex" flexDirection="column" alignItems="center" bg="gray.100">
+        <DrawerBody p={{ base: 4, md: 8 }} display="flex" flexDirection="column" alignItems="center" bg="gray.100">
           {blobUrl ? (
-            <Box 
-              w="100%" 
-              bg="white"
-              borderRadius="xl"
-              overflow="hidden"
-              shadow="2xl"
-              border="1px solid"
-              borderColor="gray.200"
-              flex="1"
-              minH="80vh"
-            >
-              <iframe
-                title="Report PDF Preview"
-                src={`${blobUrl}#toolbar=1&navpanes=0&view=FitH`}
-                width="100%"
-                height="100%"
-                style={{ border: 'none' }}
-              />
-            </Box>
+            typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ? (
+              <VStack
+                w="100%"
+                bg="white"
+                borderRadius="xl"
+                p={6}
+                spacing={4}
+                shadow="lg"
+                border="1px solid"
+                borderColor="gray.200"
+                mt={4}
+              >
+                <Text fontWeight="bold" fontSize="md" color="gray.700" textAlign="center">
+                  PDF Ready for Mobile View
+                </Text>
+                <Text fontSize="sm" color="gray.500" textAlign="center">
+                  Mobile browsers do not support inline PDF preview. Tap below to open or download.
+                </Text>
+                <Button
+                  w="full"
+                  colorScheme="blue"
+                  onClick={() => window.open(blobUrl, "_blank", "noopener,noreferrer")}
+                  borderRadius="xl"
+                >
+                  Open PDF
+                </Button>
+                <Button
+                  w="full"
+                  variant="outline"
+                  colorScheme="blue"
+                  leftIcon={<Icon as={FiDownload} />}
+                  onClick={onDownload}
+                  isLoading={isDownloading}
+                  borderRadius="xl"
+                >
+                  Download PDF
+                </Button>
+              </VStack>
+            ) : (
+              <Box 
+                w="100%" 
+                bg="white"
+                borderRadius="xl"
+                overflow="hidden"
+                shadow="2xl"
+                border="1px solid"
+                borderColor="gray.200"
+                flex="1"
+                minH="80vh"
+              >
+                <iframe
+                  title="Report PDF Preview"
+                  src={`${blobUrl}#toolbar=1&navpanes=0&view=FitH`}
+                  width="100%"
+                  height="100%"
+                  style={{ border: 'none' }}
+                />
+              </Box>
+            )
           ) : (
             <VStack spacing={4} w="100%" maxW="1000px" mt={10}>
               <Skeleton h="100px" w="100%" borderRadius="xl" />

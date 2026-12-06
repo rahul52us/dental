@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import PdfPreviewFrame from "../../../component/common/PdfPreviewFrame";
 import {
   Box,
   VStack,
@@ -195,13 +196,7 @@ const LabSheetView = observer(({ data }: { data: any }) => {
           />
           <DrawerBody p={0}>
             {pdfUrl ? (
-              <iframe 
-                src={`${pdfUrl}#toolbar=1&navpanes=0&view=FitH`} 
-                width="100%" 
-                height="100%" 
-                style={{ border: 'none' }}
-                title="PDF Preview"
-              />
+              <PdfPreviewFrame url={pdfUrl} title="PDF Preview" fileName="lab-sheet.pdf" />
             ) : (
               <Flex justify="center" align="center" height="100%">
                 <Text>Generating PDF...</Text>

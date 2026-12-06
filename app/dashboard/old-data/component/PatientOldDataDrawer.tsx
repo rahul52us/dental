@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import PdfPreviewFrame from "../../../component/common/PdfPreviewFrame";
 import {
   Box,
   Drawer,
@@ -372,15 +373,15 @@ const PatientOldDataDrawer = observer(({ isOpen, onClose, patient }: PatientOldD
 
       <Drawer isOpen={isPreviewOpen} onClose={() => setIsPreviewOpen(false)} size="full" placement="right">
         <DrawerOverlay backdropFilter="blur(4px)" />
-        <DrawerContent maxW="85%">
+        <DrawerContent maxW={{ base: "100%", md: "85%" }}>
           <DrawerHeader bg="blue.600" color="white" borderBottomWidth="1px" py={4}>
             <Text>Report Preview</Text>
           </DrawerHeader>
           <DrawerCloseButton color="white" mt={2} />
-          <DrawerBody p={8} display="flex" flexDirection="column" alignItems="center" bg="gray.100">
+          <DrawerBody p={{ base: 4, md: 8 }} display="flex" flexDirection="column" alignItems="center" bg="gray.100">
             {pdfBlobUrl && (
               <Box w="100%" bg="white" borderRadius="xl" overflow="hidden" shadow="2xl" border="1px solid" borderColor="gray.200" flex="1" minH="80vh">
-                <iframe src={`${pdfBlobUrl}#toolbar=1&navpanes=0&view=FitH`} width="100%" height="100%" style={{ border: 'none' }} />
+                <PdfPreviewFrame url={pdfBlobUrl} title="Report Preview" fileName="patient-old-data-report.pdf" />
               </Box>
             )}
           </DrawerBody>
