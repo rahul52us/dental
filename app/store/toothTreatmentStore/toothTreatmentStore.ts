@@ -324,7 +324,7 @@ class ToothTreatmentStore {
     }
   };
 
-  assignSittingNo = async (sendData: { treatmentId: string, sittingNo: number }) => {
+  assignSittingNo = async (sendData: { treatmentId: string, sittingNo: number | string }) => {
     try {
       const { data } = await axios.put(`/toothTreatment/${sendData.treatmentId}/sitting`, sendData);
       return data;
@@ -383,15 +383,15 @@ class ToothTreatmentStore {
     try {
       const companyId = localStorage.getItem("companyId");
       const compId = authStore.company?._id || authStore.company || companyId;
-      
+
       const params = {
         ...sendData,
         company: compId,
       };
 
-      const { data } = await axios.get("/toothTreatment/generate-global-filtered-table-pdf", { 
+      const { data } = await axios.get("/toothTreatment/generate-global-filtered-table-pdf", {
         params,
-        responseType: 'blob' 
+        responseType: 'blob'
       });
 
       return new Promise<string>((resolve, reject) => {

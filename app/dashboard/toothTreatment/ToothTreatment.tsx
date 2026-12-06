@@ -34,10 +34,12 @@ const SittingAssigner = ({ dt, onSave }: { dt: any, onSave: () => void }) => {
   const [loading, setLoading] = useState(false);
 
   const handleSave = async () => {
-    if (!val || val === String(dt.sittingNo)) return;
+    const trimmed = val.trim();
+    const current = dt.sittingNo !== undefined && dt.sittingNo !== null ? String(dt.sittingNo) : "";
+    if (trimmed === current) return;
     setLoading(true);
     try {
-      await stores.toothTreatmentStore.assignSittingNo({ treatmentId: dt._id, sittingNo: Number(val) });
+      await stores.toothTreatmentStore.assignSittingNo({ treatmentId: dt._id, sittingNo: trimmed });
       stores.auth.openNotification({ type: "success", title: "Sitting Assigned", message: "Sitting number updated successfully." });
       onSave();
     } catch (err: any) {
@@ -454,7 +456,23 @@ const TreatmentList = observer(({ isPatient, patientDetails, defaultTab }: any) 
       metaData: {
         component: (dt: any) => {
           const isPendingOrIncomplete = dt.status?.toLowerCase() === "pending" || dt.status?.toLowerCase() === "incomplete";
-          return (
+          const displayedRecords = useMemo(() => {
+    const list = toothTreatment?.data || [];
+    if (!sittingNoSearch || sittingNoSearch.length === 0) return list;
+
+    const getFirstSitting = (item: any) => {
+      if (item?.sittingNo === undefined || item?.sittingNo === null || item?.sittingNo === "") {
+        return Number.MAX_SAFE_INTEGER;
+      }
+      const first = String(item.sittingNo).split(",")[0].trim();
+      const num = Number(first);
+      return isNaN(num) ? Number.MAX_SAFE_INTEGER : num;
+    };
+
+    return [...list].sort((a: any, b: any) => getFirstSitting(a) - getFirstSitting(b));
+  }, [toothTreatment?.data, sittingNoSearch]);
+
+  return (
             <Box>
               {isPendingOrIncomplete ? (
                 <SittingAssigner dt={dt} onSave={() => applyGetAllRecords({ page: currentPage })} />
@@ -494,7 +512,23 @@ const TreatmentList = observer(({ isPatient, patientDetails, defaultTab }: any) 
             return <Box px={3} py={1} fontSize="sm" color="gray.400">--</Box>;
           }
 
-          return (
+          const displayedRecords = useMemo(() => {
+    const list = toothTreatment?.data || [];
+    if (!sittingNoSearch || sittingNoSearch.length === 0) return list;
+
+    const getFirstSitting = (item: any) => {
+      if (item?.sittingNo === undefined || item?.sittingNo === null || item?.sittingNo === "") {
+        return Number.MAX_SAFE_INTEGER;
+      }
+      const first = String(item.sittingNo).split(",")[0].trim();
+      const num = Number(first);
+      return isNaN(num) ? Number.MAX_SAFE_INTEGER : num;
+    };
+
+    return [...list].sort((a: any, b: any) => getFirstSitting(a) - getFirstSitting(b));
+  }, [toothTreatment?.data, sittingNoSearch]);
+
+  return (
             <Box
               px={3}
               py={1}
@@ -883,6 +917,22 @@ const TreatmentList = observer(({ isPatient, patientDetails, defaultTab }: any) 
 
   const [activeTab, setActiveTab] = useState(defaultTab !== undefined ? defaultTab : 1);
 
+  const displayedRecords = useMemo(() => {
+    const list = toothTreatment?.data || [];
+    if (!sittingNoSearch || sittingNoSearch.length === 0) return list;
+
+    const getFirstSitting = (item: any) => {
+      if (item?.sittingNo === undefined || item?.sittingNo === null || item?.sittingNo === "") {
+        return Number.MAX_SAFE_INTEGER;
+      }
+      const first = String(item.sittingNo).split(",")[0].trim();
+      const num = Number(first);
+      return isNaN(num) ? Number.MAX_SAFE_INTEGER : num;
+    };
+
+    return [...list].sort((a: any, b: any) => getFirstSitting(a) - getFirstSitting(b));
+  }, [toothTreatment?.data, sittingNoSearch]);
+
   return (
     <>
       <Tabs
@@ -1157,7 +1207,7 @@ const TreatmentList = observer(({ isPatient, patientDetails, defaultTab }: any) 
 
               {isTableView === "table" ? (
                 <CustomTable
-                  data={toothTreatment?.data || []}
+                  data={displayedRecords}
                   columns={ContactTableColumn}
                   loading={toothTreatment?.loading}
                   actions={{
@@ -1181,7 +1231,7 @@ const TreatmentList = observer(({ isPatient, patientDetails, defaultTab }: any) 
                   ) : (
                     <>
                       <SimpleGrid columns={{ base: 1, md: 1, lg: 1 }} spacing={6}>
-                        {toothTreatment?.data?.map((dt: any) => renderCard(dt))}
+                        {displayedRecords.map((dt: any) => renderCard(dt))}
                       </SimpleGrid>
 
                       {toothTreatment?.totalPages > 1 && (
