@@ -1281,7 +1281,7 @@ const TreatmentList = observer(({ isPatient, patientDetails, defaultTab }: any) 
                   transition="all 0.15s ease"
                   onClick={() => {
                     setOpenWorkDone({ open: false, data: null });
-                    setActiveTab(0);
+                    setActiveTab(1);
                   }}
                 >
                   Treatment Advise
