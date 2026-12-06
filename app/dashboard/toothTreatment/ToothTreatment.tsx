@@ -537,20 +537,22 @@ const TreatmentList = observer(({ isPatient, patientDetails, defaultTab }: any) 
       metaData: {
         component: (dt: any) => (
           <HStack spacing={1} justify="center">
-            <Tooltip label="Add Work Done">
-              <IconButton
-                size="sm"
-                variant="ghost"
-                colorScheme="orange"
-                icon={<Text fontWeight="900" fontSize="15px">W</Text>}
-                aria-label="Work Done"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setWorkDoneTab(1);
-                  setOpenWorkDone({ open: true, data: dt });
-                }}
-              />
-            </Tooltip>
+            {stores.auth.hasPermission('workdone', 'create') && (
+              <Tooltip label="Add Work Done">
+                <IconButton
+                  size="sm"
+                  variant="ghost"
+                  colorScheme="orange"
+                  icon={<Text fontWeight="900" fontSize="15px">W</Text>}
+                  aria-label="Work Done"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setWorkDoneTab(1);
+                    setOpenWorkDone({ open: true, data: dt });
+                  }}
+                />
+              </Tooltip>
+            )}
             {stores.auth.hasPermission('treatment', 'view') && (
               <Tooltip label="View Record">
                 <IconButton
@@ -805,19 +807,21 @@ const TreatmentList = observer(({ isPatient, patientDetails, defaultTab }: any) 
               border="1px solid"
               borderColor="gray.100"
             >
-            <Tooltip label="Add Work Done">
-              <IconButton
-                size="sm"
-                variant="ghost"
-                colorScheme="orange"
-                icon={<Text fontWeight="900" fontSize="15px">W</Text>}
-                aria-label="Work Done"
-                onClick={() => {
-                  setWorkDoneTab(1);
-                  setOpenWorkDone({ open: true, data: dt });
-                }}
-              />
-            </Tooltip>
+            {stores.auth.hasPermission('workdone', 'create') && (
+              <Tooltip label="Add Work Done">
+                <IconButton
+                  size="sm"
+                  variant="ghost"
+                  colorScheme="orange"
+                  icon={<Text fontWeight="900" fontSize="15px">W</Text>}
+                  aria-label="Work Done"
+                  onClick={() => {
+                    setWorkDoneTab(1);
+                    setOpenWorkDone({ open: true, data: dt });
+                  }}
+                />
+              </Tooltip>
+            )}
             {/* <Tooltip label="View Treatment">
               <IconButton
                 size="sm"

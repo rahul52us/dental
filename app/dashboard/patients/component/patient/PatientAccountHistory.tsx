@@ -201,7 +201,12 @@ const PatientAccountHistory = observer(({ patientDetails }: any) => {
     });
 
     // Fetch filtered stats (dynamic)
-    await workDoneStore.getPatientFinancialStats(patientDetails._id, doctorFilter);
+    await workDoneStore.getPatientFinancialStats(
+      patientDetails._id,
+      doctorFilter,
+      appliedStartDate || undefined,
+      appliedEndDate || undefined
+    );
 
     await accountabilityStore.getAccountabilityList({
       patient: patientDetails._id,

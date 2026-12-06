@@ -92,6 +92,17 @@ const WorkDoneForm = observer(({ patientDetails, treatmentDetails, editData, onS
   const [historyStatusFilter, setHistoryStatusFilter] = useState<string>("COMPLETE");
   const [selectedTeeth, setSelectedTeeth] = useState<string[]>([]);
 
+  const isEditMode = Boolean(editData?._id);
+  const isAdmin = ["admin", "superAdmin"].includes(stores.auth.userType);
+  const hasAccountabilityEditPermission = stores.auth.hasPermission("accountability", "edit");
+
+  const isSameDate = editData?.createdAt
+    ? new Date(editData.createdAt).toDateString() === new Date().toDateString()
+    : false;
+  const canEditAmount = !isEditMode
+    ? true
+    : hasAccountabilityEditPermission && (isAdmin || isSameDate);
+
   useEffect(() => {
     const singleTooth = treatmentDetails?.tooth || treatmentDetails?.toothNo || editData?.tooth;
     if (singleTooth) {
@@ -693,7 +704,10 @@ const WorkDoneForm = observer(({ patientDetails, treatmentDetails, editData, onS
                                     size="lg" type="number" bg="white" borderRadius="xl" fontWeight="900" fontSize="15px" h="50px"
                                     value={values.amount}
                                     placeholder="0.00"
-                                    onChange={(e) => setFieldValue("amount", e.target.value)}
+                                    isDisabled={!canEditAmount}
+                                    onChange={(e) => {
+                                      if (canEditAmount) setFieldValue("amount", e.target.value);
+                                    }}
                                   />
                                 </VStack>
                                 <VStack align="start" spacing={1}>
@@ -702,7 +716,10 @@ const WorkDoneForm = observer(({ patientDetails, treatmentDetails, editData, onS
                                     size="lg" type="number" bg="white" borderRadius="xl" fontWeight="900" fontSize="15px" h="50px" color="red.600"
                                     value={values.discount}
                                     placeholder="0.00"
-                                    onChange={(e) => setFieldValue("discount", e.target.value)}
+                                    isDisabled={!canEditAmount}
+                                    onChange={(e) => {
+                                      if (canEditAmount) setFieldValue("discount", e.target.value);
+                                    }}
                                   />
                                 </VStack>
                               </Grid>
@@ -953,7 +970,10 @@ const WorkDoneForm = observer(({ patientDetails, treatmentDetails, editData, onS
                                 size="lg" type="number" bg="white" borderRadius="xl" fontWeight="900" fontSize="15px" h="50px"
                                 value={values.amount}
                                 placeholder="0.00"
-                                onChange={(e) => setFieldValue("amount", e.target.value)}
+                                isDisabled={!canEditAmount}
+                                onChange={(e) => {
+                                  if (canEditAmount) setFieldValue("amount", e.target.value);
+                                }}
                               />
                             </VStack>
                             <VStack align="start" spacing={1}>
@@ -962,7 +982,10 @@ const WorkDoneForm = observer(({ patientDetails, treatmentDetails, editData, onS
                                 size="lg" type="number" bg="white" borderRadius="xl" fontWeight="900" fontSize="15px" h="50px" color="red.600"
                                 value={values.discount}
                                 placeholder="0.00"
-                                onChange={(e) => setFieldValue("discount", e.target.value)}
+                                isDisabled={!canEditAmount}
+                                onChange={(e) => {
+                                  if (canEditAmount) setFieldValue("discount", e.target.value);
+                                }}
                               />
                             </VStack>
                           </Grid>

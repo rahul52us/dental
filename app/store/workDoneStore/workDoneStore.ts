@@ -44,13 +44,13 @@ class WorkDoneStore {
     makeAutoObservable(this);
   }
 
-  getPatientFinancialStats = async (patientId: string, doctorId?: string) => {
+  getPatientFinancialStats = async (patientId: string, doctorId?: string, fromDate?: string, toDate?: string) => {
     this.patientStats.loading = true;
     try {
       const companyId = localStorage.getItem("companyId");
       const compId = authStore.company?._id || authStore.company || companyId;
       const { data } = await axios.get("/workDone/stats", {
-        params: { patientId, company: compId, doctorId }
+        params: { patientId, company: compId, doctorId, fromDate, toDate }
       });
       if (data.status === "success") {
         this.patientStats = { ...data.data, loading: false };
